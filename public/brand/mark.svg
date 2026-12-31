@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 405 458" role="img" aria-label="Arqube">
+  <polygon points="202.5,17 388.5,122.8 388.5,334.2 202.5,440 16.5,334.2 16.5,122.8" fill="none" stroke="#010101" stroke-width="18" stroke-linejoin="round"/>
+  <g fill="none" stroke="#010101" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="202.5" y1="17" x2="203" y2="116"/>
+    <line x1="16.5" y1="334.2" x2="106" y2="287"/>
+    <line x1="388.5" y1="334.2" x2="299" y2="287"/>
+  </g>
+  <polygon points="203,116 299,174 203,229 106,174" fill="#02AFF0"/>
+  <polygon points="106,174 203,229 203,342 106,287" fill="#F7038A"/>
+  <polygon points="299,174 299,287 203,342 203,229" fill="#FFF005"/>
+  <g fill="none" stroke="#010101" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <polyline points="203,116 299,174 299,287 203,342 106,287 106,174 203,116"/>
+    <polyline points="106,174 203,229 299,174"/>
+    <line x1="203" y1="229" x2="203" y2="342"/>
+  </g>
+</svg>

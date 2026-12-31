@@ -1,0 +1,8 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-backdrop);
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}

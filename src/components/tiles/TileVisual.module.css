@@ -1,0 +1,67 @@
+.visual {
+  width: min(58%, 180px);
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+
+.visual circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.quote,
+.aa,
+.mail {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.8;
+}
+
+.quote {
+  font-size: clamp(64px, 8vw, 108px);
+}
+
+.aa {
+  font-size: clamp(56px, 7vw, 96px);
+  letter-spacing: -0.06em;
+}
+
+.mail {
+  font-size: clamp(28px, 3vw, 42px);
+}
+
+.locks,
+.blocks {
+  display: grid;
+  gap: 8px;
+}
+
+.locks {
+  grid-template-columns: repeat(2, 28px);
+}
+
+.locks span,
+.blocks span {
+  display: block;
+  border: 2px solid currentColor;
+  background: currentColor;
+  transition:
+    background-color var(--tile-transition),
+    transform var(--tile-transition);
+}
+
+.locks span {
+  width: 28px;
+  height: 28px;
+}
+
+.blocks {
+  grid-template-columns: repeat(2, 26px);
+}
+
+.blocks span {
+  width: 26px;
+  height: 26px;
+}

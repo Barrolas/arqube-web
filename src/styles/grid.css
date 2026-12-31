@@ -1,0 +1,25 @@
+/* Sistema de grilla de 12 columnas (tokens alineados a layouts responsive tipo Bootstrap) */
+:root {
+  --layer-backdrop: 0;
+  --layer-foreground: 1;
+  --layer-ui: 10;
+  --layer-overlay: 25;
+  --grid-columns: 12;
+  --grid-max: 1440px;
+  --grid-gutter: clamp(10px, 1.4vw, 16px);
+  --hero-gap: clamp(12px, 1.8vw, 20px);
+  --hero-pad: clamp(18px, 2.6vw, 32px);
+}
+
+.layoutGrid {
+  --col-width: calc(
+    (100% - (var(--grid-gutter) * (var(--grid-columns) - 1))) /
+      var(--grid-columns)
+  );
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  row-gap: var(--grid-gutter);
+  width: min(100%, var(--grid-max));
+  margin-inline: auto;
+}

@@ -1,0 +1,132 @@
+/**
+ * Menú en 3 bloques (como brand.dropbox.com): laterales + núcleo central con grid propio y hub.
+ */
+
+.shell {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.columns {
+  display: flex;
+  gap: var(--tile-gap);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.side {
+  flex: 0 0 clamp(64px, 18.612%, 272px);
+  min-width: 0;
+  display: grid;
+  gap: var(--tile-gap);
+  min-height: 0;
+}
+
+.sideLeft {
+  grid-template-rows: minmax(0, 1.26fr) minmax(0, 1fr);
+}
+
+.sideRight {
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1.26fr);
+}
+
+.core {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--hub-slot) minmax(0, 1.18fr);
+  grid-template-rows: minmax(0, 0.9fr) var(--hub-slot) minmax(0, 1fr);
+  gap: var(--tile-gap);
+}
+
+.tile {
+  position: relative !important;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.sideTopTall {
+  grid-row: 1;
+}
+
+.sideBottomShort {
+  grid-row: 2;
+}
+
+.sideTopShort {
+  grid-row: 1;
+}
+
+.sideBottomTall {
+  grid-row: 2;
+}
+
+/* 02: llega hasta el borde del hub (fila sobre la celda del logo) */
+.coreVoice {
+  grid-area: 1 / 1 / 2 / 3;
+}
+
+.coreLogo {
+  grid-area: 1 / 3 / 3 / 4;
+}
+
+.coreColor {
+  grid-area: 2 / 1 / 4 / 2;
+}
+
+/* 07: llega desde el hub hacia la derecha (fila bajo la celda del logo) */
+.coreImagery {
+  grid-area: 3 / 2 / 4 / 4;
+}
+
+.hub {
+  grid-area: 2 / 2 / 3 / 3;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.hub:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 6px;
+}
+
+.hubMark {
+  width: min(100%, var(--hub-mark));
+  height: auto;
+  overflow: visible;
+  display: block;
+  transform: scale(1);
+  transform-origin: center;
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--nav-ease);
+}
+
+.hub:hover .hubMark,
+.hub:focus-visible .hubMark {
+  transform: scale(0.98);
+}
+
+@media (max-width: 991px) {
+  .side {
+    flex: 0 0 clamp(52px, 21vw, 96px);
+  }
+
+  .core {
+    grid-template-columns: minmax(0, 1fr) var(--hub-slot) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) var(--hub-slot) minmax(0, 1fr);
+  }
+}

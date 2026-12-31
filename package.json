@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "audit": "npm audit --audit-level=high",
+    "test:e2e": "node e2e/support/run.mjs",
+    "test:perf": "lhci autorun"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -14,11 +18,16 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@lhci/cli": "^0.18.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/selenium-webdriver": "^4.35.7",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "selenium-webdriver": "^4.51.0",
+    "tsx": "^4.23.18",
     "typescript": "^5"
   }
 }

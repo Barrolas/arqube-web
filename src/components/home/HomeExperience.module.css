@@ -274,6 +274,10 @@
 }
 
 @media (max-width: 991px) {
+  .track {
+    height: 250vh;
+  }
+
   .tilesShell {
     inset: clamp(8px, 2.2vw, 14px);
   }

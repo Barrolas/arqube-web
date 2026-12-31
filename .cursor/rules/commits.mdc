@@ -1,0 +1,30 @@
+---
+description: Formato obligatorio de mensajes de commit para todos los colaboradores
+alwaysApply: true
+---
+
+# Commits
+
+Todos los colaboradores usan este formato, sin excepciones:
+
+```
+[ TIPO ]: Descripción del commit
+```
+
+- Un espacio después de `[` y antes de `]`.
+- Dos puntos y un espacio después de `]`.
+- Descripción en español, una línea, sin punto final.
+- Tipos permitidos: `FEAT`, `FIX`, `STYLE`, `REFACTOR`, `CHORE`, `DOCS`.
+
+Ejemplos:
+
+```
+[ FEAT ]: Abrir la home en el menú bento con vista=menu
+[ FIX ]: Restaurar el menú al volver desde un capítulo
+[ STYLE ]: Ajustar el glow del hover de la grilla
+[ REFACTOR ]: Extraer el chrome de navegación de capítulos
+[ CHORE ]: Inicializar el sitio Arqube con la experiencia actual
+[ DOCS ]: Definir el formato de commits del proyecto
+```
+
+No usar conventional commits (`feat:`, `fix:`), ni mensajes en inglés, ni omitir los corchetes.

@@ -18,3 +18,13 @@ npm run dev
 ```
 
 Abre [http://localhost:3000](http://localhost:3000).
+
+## Commits
+
+Todos los colaboradores usan este formato:
+
+```
+[ TIPO ]: Descripción del commit
+```
+
+Tipos: `FEAT`, `FIX`, `STYLE`, `REFACTOR`, `CHORE`, `DOCS`. La descripción va en español, en una línea y sin punto final. Ejemplo: `[ FEAT ]: Abrir la home en el menú bento`.

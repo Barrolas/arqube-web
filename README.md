@@ -19,9 +19,27 @@ npm run dev
 
 Abre [http://localhost:3000](http://localhost:3000).
 
+## Flujo de trabajo
+
+- Trabaja en la rama `dev`. Cada push a `dev` corre CI: lint, tipos, build, E2E, seguridad y Lighthouse.
+- Integra a `main` solo con un pull request. Los mismos checks bloquean el merge.
+- `main` publica GitHub Pages únicamente cuando CI pasa.
+
+## Calidad
+
+```bash
+npm run lint
+npm run typecheck
+npm run audit
+npm run test:e2e
+npm run test:perf
+```
+
+Las pruebas E2E usan Gherkin, Cucumber y Selenium contra el export estático. Lighthouse CI mide el mismo export.
+
 ## GitHub Pages
 
-El preview del equipo queda en [https://barrolas.github.io/arqube-web/](https://barrolas.github.io/arqube-web/). El workflow de `main` exporta el sitio estático y lo publica.
+El preview del equipo queda en [https://barrolas.github.io/arqube-web/](https://barrolas.github.io/arqube-web/). El workflow de `main` exporta el sitio estático y lo publica después de que pasan los gates de CI. `dev` no publica Pages.
 
 ## Commits
 

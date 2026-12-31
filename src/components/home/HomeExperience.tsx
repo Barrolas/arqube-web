@@ -10,7 +10,7 @@ import { StageBackdrop } from "@/components/grid/StageBackdrop";
 import { TileVisual } from "@/components/tiles/TileVisual";
 import { chapters } from "@/content/site";
 import { HeroContactTab } from "./HeroContactTab";
-import { clamp, introEase, lerp } from "@/lib/easing";
+import { clamp, introScroll, lerp } from "@/lib/easing";
 import {
   HOME_INTRO_HREF,
   HOME_MENU_HREF,
@@ -21,6 +21,7 @@ import {
   type HomeView,
 } from "@/lib/homeView";
 import { HeroScrollCue } from "./HeroScrollCue";
+import { useMenuDock } from "./useMenuDock";
 import bento from "./menuBento.module.css";
 import styles from "./HomeExperience.module.css";
 
@@ -58,7 +59,6 @@ function scrollToMenu() {
 export function HomeExperience({ initialView = "intro" }: HomeExperienceProps) {
   const router = useRouter();
   const startOnMenu = initialView === "menu";
-  const [progress, setProgress] = useState(startOnMenu ? 1 : 0);
   const [ready, setReady] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [leaving, setLeaving] = useState<string | null>(null);
@@ -67,11 +67,16 @@ export function HomeExperience({ initialView = "intro" }: HomeExperienceProps) {
   const leavingRef = useRef(false);
   const openOnMenuRef = useRef(startOnMenu);
   const skipHeroIntro = startOnMenu;
+  const { progress, unlockMenu } = useMenuDock({
+    enabled: !reduced,
+    startDocked: startOnMenu,
+  });
 
   useLayoutEffect(() => {
     const restoreMenu = startOnMenu || shouldRestoreMenuFromHistory();
     openOnMenuRef.current = restoreMenu;
     if (!restoreMenu) {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       return;
     }
     rememberMenuReturn();
@@ -100,42 +105,16 @@ export function HomeExperience({ initialView = "intro" }: HomeExperienceProps) {
   }, []);
 
   useEffect(() => {
-    if (reduced) {
+    if (!openOnMenuRef.current) {
       return;
     }
-
-    let frame = 0;
-    const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const next = max <= 0 ? 1 : clamp(window.scrollY / max);
-      setProgress(next);
-    };
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
-    };
-
-    if (openOnMenuRef.current) {
-      scrollToMenu();
-    }
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    const retry = window.setTimeout(() => {
-      if (!openOnMenuRef.current) return;
-      scrollToMenu();
-      update();
-    }, 60);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.clearTimeout(retry);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    scrollToMenu();
+    const retry = window.setTimeout(scrollToMenu, 60);
+    return () => window.clearTimeout(retry);
   }, [reduced]);
 
   const rawProgress = reduced ? 1 : progress;
-  const eased = reduced ? 1 : introEase(progress);
+  const eased = reduced ? 1 : introScroll(progress);
   const crossfadeLinear = clamp((eased - 0.72) / 0.24, 0, 1);
   const crossfade =
     crossfadeLinear * crossfadeLinear * (3 - 2 * crossfadeLinear);
@@ -156,6 +135,7 @@ export function HomeExperience({ initialView = "intro" }: HomeExperienceProps) {
   const showMenuHub = hubOpacity > 0.02;
 
   const backToIntro = () => {
+    unlockMenu();
     clearMenuReturn();
     window.history.replaceState(null, "", withBasePath(HOME_INTRO_HREF));
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
@@ -165,6 +145,7 @@ export function HomeExperience({ initialView = "intro" }: HomeExperienceProps) {
     if (!assembled || leavingRef.current) return;
     const go = () => {
       rememberMenuReturn();
+      unlockMenu();
       window.history.replaceState(null, "", withBasePath(HOME_MENU_HREF));
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       router.push(href);

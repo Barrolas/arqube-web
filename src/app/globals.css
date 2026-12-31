@@ -24,7 +24,7 @@
   --white: #ffffff;
   --button-size: 92px;
   --hub-mark: clamp(64px, 7.5vmin, 92px);
-  --hub-slot: clamp(56px, 10.5vmin, var(--hub-mark));
+  --hub-slot: calc(var(--hub-mark) * 486 / 433);
   --tile-gap: 10px;
   --nav-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --nav-swoop: cubic-bezier(0.6, 0, 0, 1);

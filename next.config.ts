@@ -16,6 +16,12 @@ const nextConfig: NextConfig = githubPages
   : {
       cacheComponents: true,
       partialPrefetching: true,
+      allowedDevOrigins: [
+        "192.168.100.8",
+        "192.168.*.*",
+        "10.*.*.*",
+        "172.*.*.*",
+      ],
     };
 
 export default nextConfig;

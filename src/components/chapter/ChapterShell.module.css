@@ -2,6 +2,7 @@
   position: relative;
   min-height: 100vh;
   padding: 80px var(--page-margin) 140px;
+  padding-left: calc(var(--page-margin) + var(--button-size));
   isolation: isolate;
 }
 
@@ -20,18 +21,31 @@
   color: var(--paper);
 }
 
-.navButton {
+.chrome {
   position: fixed;
   left: 0;
   top: 50%;
   z-index: var(--layer-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  transform: translateY(-50%);
+}
+
+.navButton {
+  display: grid;
+  place-items: center;
   width: var(--button-size);
   height: var(--button-size);
   border: 1px solid var(--line);
   background: var(--paper);
   color: var(--ink);
-  transform: translateY(-50%);
-  cursor: pointer;
+}
+
+.navButton:hover,
+.navButton:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .navMark {
@@ -39,54 +53,25 @@
   margin: 0 auto;
 }
 
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: calc(var(--layer-overlay) - 5);
+.homeLink {
   display: grid;
   place-items: center;
-  padding: var(--page-margin);
-  background: color-mix(in srgb, var(--paper) 82%, transparent);
-  backdrop-filter: blur(10px);
-}
-
-.menu {
-  width: min(1100px, 100%);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--tile-gap);
-}
-
-.menuTile {
-  min-height: 180px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 18px;
-  transition:
-    background-color var(--tile-transition),
-    color var(--tile-transition);
-}
-
-.menuTile:hover,
-.menuTile:focus-visible {
-  background: var(--ink) !important;
-  color: var(--white) !important;
-}
-
-.menuTile span,
-.menuTile strong {
+  min-height: 36px;
+  padding: 8px 6px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  font-size: 10px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.menuTile strong {
-  font-family: var(--font-display);
-  font-size: 24px;
-  letter-spacing: -0.04em;
-  text-transform: none;
+.homeLink:hover,
+.homeLink:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .main {
@@ -183,20 +168,29 @@
   text-transform: uppercase;
 }
 
+.end a:hover,
+.end a:focus-visible {
+  color: var(--cyan);
+}
+
 @media (max-width: 991px) {
-  .navButton {
+  .chrome {
     left: 50%;
     top: auto;
     bottom: 16px;
+    flex-direction: row;
     transform: translateX(-50%);
   }
 
-  .menu {
-    grid-template-columns: repeat(2, 1fr);
+  .homeLink {
+    min-width: 88px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
   }
 
   .page {
     padding-top: 48px;
     padding-bottom: 140px;
+    padding-left: var(--page-margin);
   }
 }

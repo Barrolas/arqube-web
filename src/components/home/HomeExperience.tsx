@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Hypercube3D } from "@/components/brand/Hypercube3D";
 import { Mark } from "@/components/brand/Mark";
 import { Wordmark } from "@/components/brand/Wordmark";
@@ -11,6 +11,15 @@ import { TileVisual } from "@/components/tiles/TileVisual";
 import { chapters } from "@/content/site";
 import { HeroContactTab } from "./HeroContactTab";
 import { clamp, introEase, lerp } from "@/lib/easing";
+import {
+  HOME_INTRO_HREF,
+  HOME_MENU_HREF,
+  clearMenuReturn,
+  rememberMenuReturn,
+  shouldRestoreMenuFromHistory,
+  withBasePath,
+  type HomeView,
+} from "@/lib/homeView";
 import { HeroScrollCue } from "./HeroScrollCue";
 import bento from "./menuBento.module.css";
 import styles from "./HomeExperience.module.css";
@@ -37,19 +46,39 @@ const MOBILE_VECTORS: Array<[number, number]> = [
   [0.9, 1.2],
 ];
 
-export function HomeExperience() {
+type HomeExperienceProps = {
+  initialView?: HomeView;
+};
+
+function scrollToMenu() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  window.scrollTo({ top: Math.max(0, max), left: 0, behavior: "auto" });
+}
+
+export function HomeExperience({ initialView = "intro" }: HomeExperienceProps) {
   const router = useRouter();
-  const [progress, setProgress] = useState(0);
+  const startOnMenu = initialView === "menu";
+  const [progress, setProgress] = useState(startOnMenu ? 1 : 0);
   const [ready, setReady] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [leaving, setLeaving] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [viewport, setViewport] = useState(900);
-  const [mounted, setMounted] = useState(false);
   const leavingRef = useRef(false);
+  const openOnMenuRef = useRef(startOnMenu);
+  const skipHeroIntro = startOnMenu;
+
+  useLayoutEffect(() => {
+    const restoreMenu = startOnMenu || shouldRestoreMenuFromHistory();
+    openOnMenuRef.current = restoreMenu;
+    if (!restoreMenu) {
+      return;
+    }
+    rememberMenuReturn();
+    scrollToMenu();
+  }, [startOnMenu]);
 
   useEffect(() => {
-    setMounted(true);
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mobile = window.matchMedia("(max-width: 991px)");
     const sync = () => {
@@ -86,11 +115,20 @@ export function HomeExperience() {
       frame = requestAnimationFrame(update);
     };
 
+    if (openOnMenuRef.current) {
+      scrollToMenu();
+    }
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    const retry = window.setTimeout(() => {
+      if (!openOnMenuRef.current) return;
+      scrollToMenu();
+      update();
+    }, 60);
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(retry);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
@@ -114,16 +152,20 @@ export function HomeExperience() {
     [eased],
   );
 
-  const showIntroHero = !mounted || heroOpacity > 0.02;
-  const showMenuHub = mounted && hubOpacity > 0.02;
+  const showIntroHero = heroOpacity > 0.02;
+  const showMenuHub = hubOpacity > 0.02;
 
   const backToIntro = () => {
+    clearMenuReturn();
+    window.history.replaceState(null, "", withBasePath(HOME_INTRO_HREF));
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
 
   const openChapter = (slug: string, href: string) => {
     if (!assembled || leavingRef.current) return;
     const go = () => {
+      rememberMenuReturn();
+      window.history.replaceState(null, "", withBasePath(HOME_MENU_HREF));
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       router.push(href);
     };
@@ -218,7 +260,9 @@ export function HomeExperience() {
 
         {showIntroHero ? (
         <div
-          className={`${styles.heroShell} ${ready ? styles.heroShellReady : ""}`}
+          className={`${styles.heroShell} ${
+            ready && !skipHeroIntro ? styles.heroShellReady : ""
+          }`}
         >
           <div
             className={styles.heroCrossfade}

@@ -271,6 +271,14 @@
     inset: clamp(8px, 2.2vw, 14px);
   }
 
+  .tile {
+    padding: clamp(10px, 2.4vw, 16px);
+  }
+
+  .tileTitle {
+    font-size: clamp(16px, 4.2vw, 24px);
+  }
+
   .heroKicker {
     font-size: clamp(17px, 5.5vw, 26px);
     letter-spacing: 0.08em;

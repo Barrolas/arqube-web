@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "audit": "npm audit --audit-level=high",
     "test:e2e": "node e2e/support/run.mjs",
     "test:perf": "lhci autorun"

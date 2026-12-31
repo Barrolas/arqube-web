@@ -37,12 +37,70 @@ export function cubicBezier(
   };
 }
 
-export const introEase = cubicBezier(1, 0.25, 0.85, 1);
-
 export function clamp(value: number, min = 0, max = 1) {
   return Math.min(max, Math.max(min, value));
 }
 
 export function lerp(from: number, to: number, t: number) {
   return from + (to - from) * t;
+}
+
+function smoothstep(t: number) {
+  const x = clamp(t);
+  return x * x * (3 - 2 * x);
+}
+
+// Velocidad relativa: arranque más vivo, medio más lento, cierre aún más lento.
+const INTRO_SCROLL_SPEEDS: Array<[number, number]> = [
+  [0, 1.32],
+  [0.25, 1.06],
+  [0.5, 0.76],
+  [0.75, 0.54],
+  [1, 0.32],
+];
+
+function introScrollSpeed(t: number) {
+  if (t <= 0) return INTRO_SCROLL_SPEEDS[0][1];
+  if (t >= 1) return INTRO_SCROLL_SPEEDS[INTRO_SCROLL_SPEEDS.length - 1][1];
+
+  for (let i = 0; i < INTRO_SCROLL_SPEEDS.length - 1; i += 1) {
+    const [t0, s0] = INTRO_SCROLL_SPEEDS[i];
+    const [t1, s1] = INTRO_SCROLL_SPEEDS[i + 1];
+    if (t <= t1) {
+      return lerp(s0, s1, smoothstep((t - t0) / (t1 - t0)));
+    }
+  }
+
+  return INTRO_SCROLL_SPEEDS[INTRO_SCROLL_SPEEDS.length - 1][1];
+}
+
+function buildIntroScrollTable(samples = 64) {
+  const speeds = Array.from({ length: samples + 1 }, (_, index) =>
+    introScrollSpeed(index / samples),
+  );
+  const progress = [0];
+  let total = 0;
+
+  for (let i = 1; i <= samples; i += 1) {
+    total += (speeds[i - 1] + speeds[i]) * 0.5;
+    progress.push(total);
+  }
+
+  return progress.map((value) => value / total);
+}
+
+const INTRO_SCROLL_TABLE = buildIntroScrollTable();
+
+export function introScroll(progress: number) {
+  const t = clamp(progress);
+  if (t === 0 || t === 1) return t;
+
+  const last = INTRO_SCROLL_TABLE.length - 1;
+  const pos = t * last;
+  const index = Math.floor(pos);
+  return lerp(
+    INTRO_SCROLL_TABLE[index],
+    INTRO_SCROLL_TABLE[index + 1],
+    pos - index,
+  );
 }

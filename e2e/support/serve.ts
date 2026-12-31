@@ -1,4 +1,4 @@
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readdirSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,54 +23,47 @@ const TYPES: Record<string, string> = {
   ".woff2": "font/woff2",
 };
 
-function resolveInsideRoot(requestPath: string) {
-  const relative = decodeURIComponent(requestPath).replace(/^\/+/, "");
-  const resolved = path.resolve(ROOT, relative);
-  const rootWithSep = ROOT.endsWith(path.sep) ? ROOT : `${ROOT}${path.sep}`;
-  if (resolved !== ROOT && !resolved.startsWith(rootWithSep)) {
-    return null;
-  }
-  return resolved;
+function toUrlPath(filePath: string) {
+  const relative = path.relative(ROOT, filePath).split(path.sep).join("/");
+  return `/${relative}`;
 }
 
-function firstExistingFile(candidates: Array<string | null>) {
-  for (const candidate of candidates) {
-    if (candidate && existsSync(candidate) && statSync(candidate).isFile()) {
-      return candidate;
+function indexFiles(directory: string, files: Map<string, string>) {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      indexFiles(fullPath, files);
+      continue;
     }
+    if (!entry.isFile()) {
+      continue;
+    }
+
+    const urlPath = toUrlPath(fullPath);
+    files.set(urlPath, fullPath);
+
+    if (urlPath.endsWith("/index.html")) {
+      const directoryPath = urlPath.slice(0, -"index.html".length);
+      files.set(directoryPath, fullPath);
+      const withoutSlash = directoryPath.slice(0, -1) || "/";
+      files.set(withoutSlash, fullPath);
+    } else if (urlPath.endsWith(".html")) {
+      files.set(urlPath.slice(0, -".html".length), fullPath);
+    }
+  }
+}
+
+function stripBasePath(pathname: string) {
+  if (!E2E_BASE_PATH) {
+    return pathname;
+  }
+  if (pathname === E2E_BASE_PATH || pathname === `${E2E_BASE_PATH}/`) {
+    return "/";
+  }
+  if (pathname.startsWith(`${E2E_BASE_PATH}/`)) {
+    return pathname.slice(E2E_BASE_PATH.length);
   }
   return null;
-}
-
-function resolveRequest(urlPath: string) {
-  let pathname = urlPath.split("?")[0] || "/";
-
-  if (E2E_BASE_PATH) {
-    if (pathname === E2E_BASE_PATH || pathname === `${E2E_BASE_PATH}/`) {
-      pathname = "/";
-    } else if (pathname.startsWith(`${E2E_BASE_PATH}/`)) {
-      pathname = pathname.slice(E2E_BASE_PATH.length);
-    } else {
-      return { status: 404, file: path.join(ROOT, "404.html") };
-    }
-  }
-
-  if (pathname.endsWith("/")) {
-    pathname = `${pathname}index.html`;
-  }
-
-  const candidate = resolveInsideRoot(pathname);
-  const file = firstExistingFile([
-    candidate,
-    candidate ? path.join(candidate, "index.html") : null,
-    candidate ? `${candidate}.html` : null,
-  ]);
-
-  if (file) {
-    return { status: 200, file };
-  }
-
-  return { status: 404, file: path.join(ROOT, "404.html") };
 }
 
 export function startStaticServer(): Promise<Server> {
@@ -80,15 +73,35 @@ export function startStaticServer(): Promise<Server> {
     );
   }
 
+  const files = new Map<string, string>();
+  indexFiles(ROOT, files);
+  const notFound = files.get("/404.html");
+
   return new Promise((resolve, reject) => {
     const server = createServer((req, res) => {
-      const { status, file } = resolveRequest(req.url ?? "/");
-      if (!existsSync(file)) {
+      const rawPath = (req.url ?? "/").split("?")[0] || "/";
+      let pathname = rawPath;
+      try {
+        pathname = decodeURIComponent(rawPath);
+      } catch {
+        pathname = rawPath;
+      }
+
+      const stripped = stripBasePath(pathname);
+      const file =
+        (stripped && (files.get(stripped) || files.get(`${stripped}/`))) ||
+        notFound;
+
+      if (!file || !statSync(file).isFile()) {
         res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
         res.end("No encontrado");
         return;
       }
 
+      const matched =
+        Boolean(stripped) &&
+        Boolean(files.get(stripped ?? "") || files.get(`${stripped}/`));
+      const status = matched ? 200 : 404;
       const ext = path.extname(file);
       res.writeHead(status, {
         "content-type": TYPES[ext] ?? "application/octet-stream",

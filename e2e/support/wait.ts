@@ -1,16 +1,28 @@
-import { By, until, type WebDriver, type WebElement } from "selenium-webdriver";
+import {
+  By,
+  error,
+  type WebDriver,
+  type WebElement,
+} from "selenium-webdriver";
 
-export async function waitForText(
+async function findVisible(
   driver: WebDriver,
-  text: string,
-  timeout = 15_000,
-) {
-  await driver.wait(until.elementLocated(By.xpath(`//*[contains(normalize-space(.), '${text}')]`)), timeout);
-  const element = await driver.findElement(
-    By.xpath(`//*[contains(normalize-space(.), '${text}')]`),
-  );
-  await driver.wait(until.elementIsVisible(element), timeout);
-  return element;
+  locator: By,
+): Promise<WebElement | null> {
+  const elements = await driver.findElements(locator);
+  for (const element of elements) {
+    try {
+      if (await element.isDisplayed()) {
+        return element;
+      }
+    } catch (caught) {
+      if (caught instanceof error.StaleElementReferenceError) {
+        continue;
+      }
+      throw caught;
+    }
+  }
+  return null;
 }
 
 export async function waitForVisible(
@@ -18,9 +30,23 @@ export async function waitForVisible(
   locator: By,
   timeout = 15_000,
 ): Promise<WebElement> {
-  const element = await driver.wait(until.elementLocated(locator), timeout);
-  await driver.wait(until.elementIsVisible(element), timeout);
+  const element = await driver.wait(async () => findVisible(driver, locator), timeout);
+  if (!element) {
+    throw new Error("No apareció el elemento esperado");
+  }
   return element;
+}
+
+export async function waitForText(
+  driver: WebDriver,
+  text: string,
+  timeout = 15_000,
+) {
+  return waitForVisible(
+    driver,
+    By.xpath(`//*[contains(normalize-space(.), '${text}')]`),
+    timeout,
+  );
 }
 
 export async function waitForUrl(

@@ -2,7 +2,7 @@ import { Given, Then, When } from "@cucumber/cucumber";
 import assert from "node:assert/strict";
 import { By } from "selenium-webdriver";
 import { setViewport } from "../support/browser.ts";
-import { e2eUrl } from "../support/paths.ts";
+import { E2E_BASE_PATH, e2eUrl } from "../support/paths.ts";
 import { waitForText, waitForUrl, waitForVisible } from "../support/wait.ts";
 import type { BrowserWorld } from "../support/world.ts";
 
@@ -69,70 +69,74 @@ When("elijo {string}", async function (this: BrowserWorld, label: string) {
     By.xpath(`//a[normalize-space()='${label}']`),
   );
   await link.click();
+  if (label === "Volver al menú") {
+    await waitForUrl(this.driver, "vista=menu");
+  }
 });
 
 Then("veo el título {string}", async function (this: BrowserWorld, title: string) {
-  const heading = await waitForVisible(
+  await waitForVisible(
     this.driver,
     By.xpath(`//h1[normalize-space()='${title}']`),
   );
-  assert.equal(await heading.isDisplayed(), true);
 });
 
 Then("veo el enlace {string}", async function (this: BrowserWorld, label: string) {
-  const link = await waitForVisible(
+  await waitForVisible(
     this.driver,
     By.xpath(`//a[normalize-space()='${label}']`),
   );
-  assert.equal(await link.isDisplayed(), true);
 });
 
 Then("veo las flechas de scroll", async function (this: BrowserWorld) {
-  const cue = await waitForVisible(
+  await waitForVisible(
     this.driver,
     By.css('button[aria-label*="abrir el estudio"]'),
   );
-  assert.equal(await cue.isDisplayed(), true);
 });
 
 Then("veo el menú del estudio", async function (this: BrowserWorld) {
   await waitForVisible(this.driver, By.css('a[href*="/estudio"]'));
-  const hub = await waitForVisible(
+  await waitForVisible(
     this.driver,
     By.css('button[aria-label="Volver al inicio"]'),
   );
-  assert.equal(await hub.isDisplayed(), true);
 });
 
 Then("veo la baldosa {string}", async function (this: BrowserWorld, name: string) {
-  const tile = await waitForVisible(
+  await waitForVisible(
     this.driver,
     By.xpath(`//a[.//span[normalize-space()='${name}']]`),
   );
-  assert.equal(await tile.isDisplayed(), true);
 });
 
 Then("veo el capítulo {string}", async function (this: BrowserWorld, title: string) {
   await waitForUrl(this.driver, "/estudio");
-  const heading = await waitForVisible(
+  await waitForVisible(
     this.driver,
     By.xpath(`//h1[normalize-space()='${title}']`),
   );
-  assert.equal(await heading.isDisplayed(), true);
 });
 
 Then("veo el hero de la home", async function (this: BrowserWorld) {
+  await waitForUrl(this.driver, `${E2E_BASE_PATH}/`);
+  await this.driver.wait(async () => {
+    const url = await this.driver.getCurrentUrl();
+    return !url.includes("vista=menu");
+  }, 15_000);
   await waitForText(this.driver, "Soluciones creativas, digitales y de software");
-  const contact = await waitForVisible(
+  await waitForVisible(
     this.driver,
     By.xpath("//a[normalize-space()='Contacto']"),
   );
-  assert.equal(await contact.isDisplayed(), true);
+  await waitForVisible(
+    this.driver,
+    By.css('button[aria-label*="abrir el estudio"]'),
+  );
 });
 
 Then("veo el mensaje {string}", async function (this: BrowserWorld, message: string) {
-  const copy = await waitForText(this.driver, message);
-  assert.equal(await copy.isDisplayed(), true);
+  await waitForText(this.driver, message);
 });
 
 Then(

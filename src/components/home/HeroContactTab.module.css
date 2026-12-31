@@ -41,12 +41,19 @@
 
 @media (max-width: 991px) {
   .rail {
-    right: 100%;
-    width: clamp(34px, 9vw, 40px);
+    position: static;
+    top: auto;
+    right: auto;
+    width: 100%;
+    margin-top: calc(clamp(14px, 3.2vw, 22px) * 1.25);
   }
 
   .tab {
-    min-height: clamp(88px, 14vh, 112px);
-    font-size: 9px;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 16px;
+    font-size: 11px;
+    writing-mode: horizontal-tb;
+    transform: none;
   }
 }

@@ -146,9 +146,16 @@
 }
 
 .heroIntroMobile {
+  display: flex;
+  flex-direction: column;
   width: min(94vw, 400px);
   min-height: min(80vh, 640px, calc(100vh - 40px));
   max-height: min(82vh, 660px, calc(100vh - 24px));
+}
+
+.heroIntroMobile .heroGrid {
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .heroGrid {
@@ -290,6 +297,15 @@
 
   .heroLead {
     font-size: clamp(17px, 5.2vw, 26px);
+  }
+
+  .heroCube {
+    width: min(100%, 344px);
+  }
+
+  .heroCube canvas {
+    max-width: 344px;
+    max-height: 344px;
   }
 
   .heroScrollRail {

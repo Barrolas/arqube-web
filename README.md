@@ -19,6 +19,10 @@ npm run dev
 
 Abre [http://localhost:3000](http://localhost:3000).
 
+## GitHub Pages
+
+El preview del equipo queda en [https://barrolas.github.io/arqube-web/](https://barrolas.github.io/arqube-web/). El workflow de `main` exporta el sitio estático y lo publica.
+
 ## Commits
 
 Todos los colaboradores usan este formato:

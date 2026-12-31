@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { Archivo, IBM_Plex_Mono, Manrope, Syne } from "next/font/google";
 import { site } from "@/content/site";
+import { rootMetadata } from "@/lib/siteMetadata";
 import "./globals.css";
 import "@/styles/grid.css";
 
@@ -30,17 +30,7 @@ const plex = IBM_Plex_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: `${site.name} — ${site.tagline}`,
-    template: `%s — ${site.name}`,
-  },
-  description:
-    "Estudio de soluciones creativas, digitales y de software. Marca, diseño, sitios y producto en un mismo sistema.",
-  icons: {
-    icon: "/brand/mark.svg",
-  },
-};
+export const metadata = rootMetadata;
 
 const jsonLd = {
   "@context": "https://schema.org",

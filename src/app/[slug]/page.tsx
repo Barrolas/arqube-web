@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ChapterShell } from "@/components/chapter/ChapterShell";
-import { chapterBySlug, chapters, isTileId } from "@/content/site";
+import { chapterBySlug, chapters, isTileId, site } from "@/content/site";
+import { shareImage } from "@/lib/siteMetadata";
 
 type ChapterParams = {
   params: Promise<{ slug: string }>;
@@ -19,9 +20,22 @@ export async function generateMetadata({
     return { title: "No encontrado" };
   }
   const chapter = chapterBySlug[slug];
+  const path = `/${chapter.slug}/`;
   return {
     title: chapter.title,
     description: chapter.summary,
+    alternates: {
+      canonical: path,
+    },
+    openGraph: {
+      type: "website",
+      locale: "es_CL",
+      siteName: site.name,
+      title: `${chapter.title} — ${site.name}`,
+      description: chapter.summary,
+      url: path,
+      images: [shareImage],
+    },
   };
 }
 

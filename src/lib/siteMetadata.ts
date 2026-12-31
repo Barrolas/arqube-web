@@ -10,8 +10,8 @@ const siteUrl = githubPages
 const siteDescription =
   "Estudio de soluciones creativas, digitales y de software. Marca, diseño, sitios y producto en un mismo sistema.";
 
-const shareImage = {
-  url: "/og.png",
+export const shareImage = {
+  url: "/arqube-og.png",
   width: 1200,
   height: 630,
   alt: `${site.name} — ${site.tagline}`,
@@ -26,9 +26,13 @@ export const rootMetadata: Metadata = {
   },
   description: siteDescription,
   applicationName: site.name,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "es_CL",
+    url: "/",
     siteName: site.name,
     images: [shareImage],
   },

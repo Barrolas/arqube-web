@@ -8,10 +8,23 @@ export type TileId =
   | "creatividad"
   | "contacto";
 
+export type ChapterDemo = "whatsapp" | "form" | "chat" | "perimeter";
+
 export type ChapterSection = {
   kicker: string;
   title: string;
   body: string;
+  /** Ancla para el índice del capítulo. */
+  id?: string;
+  /** Demo que se muestra bajo la sección. */
+  demo?: ChapterDemo;
+};
+
+export type ChapterIndexItem = {
+  /** id de la sección o del bloque de arquitectura al que lleva. */
+  target: string;
+  name: string;
+  benefit: string;
 };
 
 export type Chapter = {
@@ -24,7 +37,19 @@ export type Chapter = {
   tone: "light" | "dark";
   accent: string;
   onAccent: string;
+  /** Índice resumen que se muestra antes de las secciones. */
+  productIndex?: {
+    kicker: string;
+    items: ChapterIndexItem[];
+  };
   sections: ChapterSection[];
+  /** Bloque de arquitectura que cierra el capítulo. */
+  architecture?: {
+    id: string;
+    kicker: string;
+    title: string;
+    intro: string;
+  };
 };
 
 export const site = {
@@ -80,43 +105,106 @@ export const chapters: Chapter[] = [
     tone: "light",
     accent: "#3dcfc4",
     onAccent: "#0b4a48",
+    productIndex: {
+      kicker: "Lo que hacemos con IA",
+      items: [
+        {
+          target: "chatbots",
+          name: "Chatbots",
+          benefit: "Atienden a tus clientes y resuelven las consultas frecuentes.",
+        },
+        {
+          target: "generacion",
+          name: "Generación",
+          benefit: "Borradores de fichas, catálogos y textos listos para que los revises.",
+        },
+        {
+          target: "datos-propios",
+          name: "Datos propios",
+          benefit: "Conversa con la información de tu pyme y recibe respuestas con su fuente.",
+        },
+        {
+          target: "seguridad",
+          name: "Seguridad",
+          benefit: "Tu información se trabaja segura, dentro del perímetro de la nube.",
+        },
+        {
+          target: "rag",
+          name: "RAG",
+          benefit: "Respuestas apoyadas en tus documentos y registros.",
+        },
+        {
+          target: "asistentes",
+          name: "Asistentes",
+          benefit: "Ayuda a tu equipo a buscar, redactar o seguir un proceso.",
+        },
+        {
+          target: "geo",
+          name: "GEO",
+          benefit: "Tu contenido ordenado para que las respuestas de IA puedan citar tu marca.",
+        },
+        {
+          target: "arquitectura",
+          name: "Arquitectura",
+          benefit: "Cómo tus datos llegan a una respuesta citada, con seguridad desde el inicio.",
+        },
+      ],
+    },
     sections: [
       {
+        id: "chatbots",
+        demo: "whatsapp",
         kicker: "Chatbots",
         title: "Una conversación útil, no un contestador.",
         body: "Diseñamos flujos para preguntas frecuentes, derivación y captura de contexto. El bot resuelve lo repetible y deja lo delicado en manos de una persona. En la demo de abajo puedes ver un WhatsApp de atención en acción: menú, pedido y cierre.",
       },
       {
+        id: "generacion",
+        demo: "form",
         kicker: "Generación",
         title: "Borradores para fichas, catálogos y formularios.",
         body: "Además de conversar, la IA puede redactar a partir de la ficha o de un prompt. En la demo un cursor de ejemplo escribe la instrucción, pulsa Generar con IA y aparece título y descripción según el producto. El equipo revisa el borrador antes de publicar. Sirve para catálogos, fichas, textos de sitio y piezas internas.",
       },
       {
+        id: "datos-propios",
+        demo: "chat",
         kicker: "Datos propios",
         title: "Conversar con la información de tu pyme.",
         body: "Armamos la base para preguntarle a tus datos: datalakes o repositorios ordenados, una capa medallion que pasa el dato de bronce crudo a plata limpio y oro listo para el negocio, capas semánticas que traducen tablas a conceptos, y conectores a lo que ya usas. Así el chat y la generación hablan de stock, pedidos o clientes con el mismo lenguaje del equipo. En la demo de abajo puedes ver cómo consulta datos de ejemplo y cita la fuente.",
       },
       {
+        id: "seguridad",
+        demo: "perimeter",
         kicker: "Seguridad",
         title: "La información se queda en el perímetro de la nube.",
         body: "Estas soluciones se aplican dentro de entornos cloud perimetrizados. El datalake, la capa medallion, RAG, el chat y la generación trabajan sobre tu información dentro de ese perímetro. Diseñamos la seguridad desde el inicio: acceso definido, alcance de la solución y traspaso de datos. La animación de abajo muestra ese límite: el trabajo ocurre dentro y la información se queda ahí.",
       },
       {
+        id: "rag",
         kicker: "RAG",
         title: "Respuestas apoyadas en tu data, no en ocurrencias.",
         body: "Usamos RAG para recuperar fragmentos de tus documentos y registros antes de responder. El modelo se apoya en esa evidencia y puede citar la fuente. Eso reduce alucinaciones: si el dato no está en tu información, el asistente lo dice en vez de inventarlo.",
       },
       {
+        id: "asistentes",
         kicker: "Asistentes",
         title: "Ayuda dentro del trabajo diario.",
         body: "Además del chat externo, armamos asistentes internos: buscar un procedimiento, redactar un borrador o guiar un proceso, siempre con límites claros y con la misma disciplina de fuentes.",
       },
       {
+        id: "geo",
         kicker: "GEO",
         title: "Que la marca se pueda citar.",
         body: "Ordenamos el contenido de tu pyme para que las respuestas de IA puedan reconocer y citar tu marca.",
       },
     ],
+    architecture: {
+      id: "arquitectura",
+      kicker: "Arquitectura",
+      title: "Así llegan tus datos a una respuesta citada.",
+      intro:
+        "Aquí te mostramos cómo funciona por dentro: tus fuentes se ordenan, se preparan y se convierten en respuestas con su fuente, con tu información segura dentro del perímetro de la nube desde el inicio.",
+    },
   },
   {
     slug: "automatizacion",

@@ -65,7 +65,7 @@ export const chapters: Chapter[] = [
       {
         kicker: "Pilares",
         title: "Inteligencia, ingeniería, confianza y creatividad.",
-        body: "La seguridad es sello de cada solución, no un servicio de ciberseguridad. Cuidamos datos, alcance y traspaso, sin prometer seguridad total.",
+        body: "Diseñamos cada solución con la seguridad desde el inicio: cuidamos tus datos, el alcance de cada acceso y el traspaso.",
       },
     ],
   },
@@ -76,7 +76,7 @@ export const chapters: Chapter[] = [
     navLabel: "IA",
     eyebrow: "Asistencia y criterio",
     summary:
-      "Chatbots y asistentes para atender, orientar y ahorrar tiempo, con un alcance concreto.",
+      "Chatbots con tus datos y generación de textos para fichas, catálogos y el trabajo diario.",
     tone: "light",
     accent: "#3dcfc4",
     onAccent: "#0b4a48",
@@ -84,22 +84,37 @@ export const chapters: Chapter[] = [
       {
         kicker: "Chatbots",
         title: "Una conversación útil, no un contestador.",
-        body: "Diseñamos flujos para preguntas frecuentes, derivación y captura de contexto. El bot tiene que resolver lo repetible y dejar lo delicado en manos de una persona.",
+        body: "Diseñamos flujos para preguntas frecuentes, derivación y captura de contexto. El bot resuelve lo repetible y deja lo delicado en manos de una persona. La demo de abajo simula un WhatsApp de atención: menú, pedido y cierre, sin recibir mensajes reales.",
+      },
+      {
+        kicker: "Generación",
+        title: "Borradores para fichas, catálogos y formularios.",
+        body: "Además de conversar, la IA puede redactar a partir de la ficha o de un prompt. En la demo un cursor de ejemplo escribe la instrucción, pulsa Generar con IA y aparece título y descripción según el producto. El equipo revisa el borrador antes de publicar. Sirve para catálogos, fichas, textos de sitio y piezas internas.",
+      },
+      {
+        kicker: "Datos propios",
+        title: "Conversar con la información de tu pyme.",
+        body: "Armamos la base para preguntarle a tus datos: datalakes o repositorios ordenados, una capa medallion que pasa el dato de bronce crudo a plata limpio y oro listo para el negocio, capas semánticas que traducen tablas a conceptos, y conectores a lo que ya usas. Así el chat y la generación hablan de stock, pedidos o clientes con el mismo lenguaje del equipo. La demo de abajo es una simulación: consulta datos ficticios y cita la fuente.",
+      },
+      {
+        kicker: "Seguridad",
+        title: "La información se queda en el perímetro de la nube.",
+        body: "Estas soluciones se aplican dentro de entornos cloud perimetrizados. El datalake, la capa medallion, RAG, el chat y la generación trabajan sobre tu información dentro de ese perímetro. Nuestra seguridad llega hasta ahí: acceso definido, alcance de la solución y traspaso de datos. La animación de abajo muestra ese límite: el trabajo ocurre dentro y la información se queda ahí.",
+      },
+      {
+        kicker: "RAG",
+        title: "Respuestas apoyadas en tu data, no en ocurrencias.",
+        body: "Usamos RAG para recuperar fragmentos de tus documentos y registros antes de responder. El modelo se apoya en esa evidencia y puede citar la fuente. Eso reduce alucinaciones: si el dato no está en tu información, el asistente lo dice en vez de inventarlo.",
       },
       {
         kicker: "Asistentes",
         title: "Ayuda dentro del trabajo diario.",
-        body: "Armamos asistentes para equipos chicos: buscar información, redactar borradores o guiar un proceso interno, siempre con límites claros de lo que pueden hacer.",
+        body: "Además del chat externo, armamos asistentes internos: buscar un procedimiento, redactar un borrador o guiar un proceso, siempre con límites claros y con la misma disciplina de fuentes.",
       },
       {
         kicker: "GEO",
         title: "Que la marca se pueda citar.",
         body: "Evaluamos cómo ordenar contenido para que respuestas de IA reconozcan a la pyme. Esta línea sigue en evaluación y no se vende como resultado garantizado.",
-      },
-      {
-        kicker: "Demo",
-        title: "La prueba llega después.",
-        body: "Aquí irá una demo con chatbot y datos ficticios. Hasta entonces, este capítulo describe el servicio sin inventar casos reales.",
       },
     ],
   },

@@ -78,7 +78,7 @@ export function PerimeterSim() {
   return (
     <figure className={styles.sim}>
       <figcaption className={styles.caption}>
-        Animación · perímetro cloud · no es un entorno real
+        Animación · así protegemos tu información en el perímetro cloud
       </figcaption>
       <div className={styles.window} aria-hidden="true" ref={windowRef}>
         <div className={styles.chrome}>

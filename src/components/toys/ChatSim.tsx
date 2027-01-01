@@ -134,7 +134,7 @@ export function ChatSim() {
   return (
     <figure className={styles.sim}>
       <figcaption className={styles.caption}>
-        Simulación · datos ficticios · no recibe consultas
+        Demostración · chat con datos de ejemplo
       </figcaption>
       <div className={styles.window} aria-hidden="true">
         <div className={styles.chrome}>

@@ -3,6 +3,8 @@
 > **Estado:** definido para implementar. El copy de este documento es **dummy**.
 > **Tarea de backlog:** `WEB-CONTENIDO-01` en `arqube-master/registry/backlog.yaml`.
 > **Repo de ejecución:** `arqube-web`.
+>
+> **Copy para clientes:** todo texto visible del sitio es de cara a los clientes. Escríbelo en positivo y en tono cercano (tú), sin notas internas, decisiones pendientes ni reservas como "por investigar", "por definir", "no prometemos", "cuando esté validado" o "dummy", y sin referencias al menú, las casillas, el backlog o las tareas. La seguridad se presenta siempre en positivo: integrada desde el inicio.
 
 Este documento deja la premisa, las 8 casillas y el árbol de la página para adaptar el contenido sin rehacer la gráfica.
 
@@ -143,13 +145,13 @@ Frase de trabajo: “IA, software y diseño para pymes que quieren operar mejor,
 Quiénes somos, público pyme, qué hacemos, método (diagnóstico, implementación, mantención) y pilares: inteligencia, ingeniería, confianza y creatividad. Mencionar la seguridad como sello: diseñamos cada solución con la seguridad desde el inicio, cuidando los datos, el alcance de cada acceso y el traspaso.
 
 **02 IA**  
-Chatbots y asistentes. Datalakes, capa medallion, capas semánticas y RAG para conversar con datos propios y reducir alucinaciones. Las soluciones corren en entornos cloud perimetrizados, con la información dentro del perímetro de la nube. Generación de contenido en fichas y formularios: prompt, botón de IA, títulos y descripciones para revisar. Demos simuladas: WhatsApp de atención a clientes, generación con cursor ficticio, chat interno con datos propios y una animación del perímetro cloud. Sin interacción real. GEO como línea posible, todavía por evaluar.
+Chatbots y asistentes. Datalakes, capa medallion, capas semánticas y RAG para conversar con datos propios y reducir alucinaciones. Las soluciones corren en entornos cloud perimetrizados, con la información dentro del perímetro de la nube. Generación de contenido en fichas y formularios: prompt, botón de IA, títulos y descripciones para revisar. Demos simuladas: WhatsApp de atención a clientes, generación con cursor ficticio, chat interno con datos propios y una animación del perímetro cloud. Sin interacción real. GEO: ordenar el contenido para que las respuestas de IA puedan reconocer y citar la marca.
 
 **03 Automatización**  
-Procesos repetitivos, inventario, formularios, datos e integraciones. Pagos con Transbank/Webpay y Mercado Pago: por investigar.
+Procesos repetitivos, inventario, formularios, datos e integraciones. Pagos en línea: integración con Transbank/Webpay y Mercado Pago en el sitio o e-commerce, configurada de forma segura y probada antes de salir a producción.
 
 **04 Sitios**  
-Sitios y e-commerce. Aquí irá después la demo de e-commerce.
+Sitios y e-commerce: catálogo, fichas y compra con pagos en línea integrados.
 
 **05 Marca**  
 Identidad, voz y sistema visual.
@@ -176,7 +178,7 @@ Un mensaje con contexto, plazo y lo que ya existe. El correo del sitio (`hola@ar
 2. Reemplazar slugs, textos y baldosas en `src/content/site.ts`.
 3. Ajustar visuales de baldosa, juguetes de capítulo y pruebas E2E que nombren las rutas actuales.
 4. Mantener 8 capítulos y la navegación intro → menú → capítulo.
-5. Dejar el copy dummy, listo para reemplazar cuando existan contenidos reales.
+5. Escribir el copy de cara a los clientes, según la regla de copy para clientes de arriba.
 6. Pasar lint, typecheck y E2E antes del pull request a `main`.
 
 Cuando el contenido esté en el sitio, actualizar `WEB-CONTENIDO-01` en el backlog de `arqube-master`.

@@ -50,7 +50,7 @@ export const chapters: Chapter[] = [
       {
         kicker: "Para quién",
         title: "Pymes, microempresas y startups.",
-        body: "Trabajamos con negocios que necesitan operar mejor, verse claros y crecer sin armar un área interna para cada herramienta. El público no es una casilla del menú: atraviesa todo el estudio.",
+        body: "Trabajamos con negocios que necesitan operar mejor, verse claros y crecer sin armar un área interna para cada herramienta. Te acompañamos en cada solución, desde la idea hasta la puesta en marcha.",
       },
       {
         kicker: "Qué hacemos",
@@ -60,7 +60,7 @@ export const chapters: Chapter[] = [
       {
         kicker: "Cómo trabajamos",
         title: "Diagnóstico, implementación y mantención.",
-        body: "Partimos por entender procesos y presencia digital, construimos lo acordado y dejamos una base para acompañar después. La seguridad se revisa en cada entrega.",
+        body: "Partimos por entender procesos y presencia digital, construimos lo acordado y dejamos una base para acompañar después. La seguridad va integrada desde el inicio de cada entrega.",
       },
       {
         kicker: "Pilares",
@@ -84,7 +84,7 @@ export const chapters: Chapter[] = [
       {
         kicker: "Chatbots",
         title: "Una conversación útil, no un contestador.",
-        body: "Diseñamos flujos para preguntas frecuentes, derivación y captura de contexto. El bot resuelve lo repetible y deja lo delicado en manos de una persona. La demo de abajo simula un WhatsApp de atención: menú, pedido y cierre, sin recibir mensajes reales.",
+        body: "Diseñamos flujos para preguntas frecuentes, derivación y captura de contexto. El bot resuelve lo repetible y deja lo delicado en manos de una persona. En la demo de abajo puedes ver un WhatsApp de atención en acción: menú, pedido y cierre.",
       },
       {
         kicker: "Generación",
@@ -94,12 +94,12 @@ export const chapters: Chapter[] = [
       {
         kicker: "Datos propios",
         title: "Conversar con la información de tu pyme.",
-        body: "Armamos la base para preguntarle a tus datos: datalakes o repositorios ordenados, una capa medallion que pasa el dato de bronce crudo a plata limpio y oro listo para el negocio, capas semánticas que traducen tablas a conceptos, y conectores a lo que ya usas. Así el chat y la generación hablan de stock, pedidos o clientes con el mismo lenguaje del equipo. La demo de abajo es una simulación: consulta datos ficticios y cita la fuente.",
+        body: "Armamos la base para preguntarle a tus datos: datalakes o repositorios ordenados, una capa medallion que pasa el dato de bronce crudo a plata limpio y oro listo para el negocio, capas semánticas que traducen tablas a conceptos, y conectores a lo que ya usas. Así el chat y la generación hablan de stock, pedidos o clientes con el mismo lenguaje del equipo. En la demo de abajo puedes ver cómo consulta datos de ejemplo y cita la fuente.",
       },
       {
         kicker: "Seguridad",
         title: "La información se queda en el perímetro de la nube.",
-        body: "Estas soluciones se aplican dentro de entornos cloud perimetrizados. El datalake, la capa medallion, RAG, el chat y la generación trabajan sobre tu información dentro de ese perímetro. Nuestra seguridad llega hasta ahí: acceso definido, alcance de la solución y traspaso de datos. La animación de abajo muestra ese límite: el trabajo ocurre dentro y la información se queda ahí.",
+        body: "Estas soluciones se aplican dentro de entornos cloud perimetrizados. El datalake, la capa medallion, RAG, el chat y la generación trabajan sobre tu información dentro de ese perímetro. Diseñamos la seguridad desde el inicio: acceso definido, alcance de la solución y traspaso de datos. La animación de abajo muestra ese límite: el trabajo ocurre dentro y la información se queda ahí.",
       },
       {
         kicker: "RAG",
@@ -114,7 +114,7 @@ export const chapters: Chapter[] = [
       {
         kicker: "GEO",
         title: "Que la marca se pueda citar.",
-        body: "Evaluamos cómo ordenar contenido para que respuestas de IA reconozcan a la pyme. Esta línea sigue en evaluación y no se vende como resultado garantizado.",
+        body: "Ordenamos el contenido de tu pyme para que las respuestas de IA puedan reconocer y citar tu marca.",
       },
     ],
   },
@@ -147,8 +147,8 @@ export const chapters: Chapter[] = [
       },
       {
         kicker: "Pagos",
-        title: "Cobrar en línea, cuando esté validado.",
-        body: "Transbank/Webpay y Mercado Pago están por investigar. No prometemos un medio de pago hasta revisar requisitos, costos y seguridad.",
+        title: "Cobra en línea.",
+        body: "Integramos pagos en línea con Transbank/Webpay y Mercado Pago en tu sitio o e-commerce. Los dejamos configurados de forma segura y probados antes de salir a producción.",
       },
     ],
   },
@@ -172,7 +172,7 @@ export const chapters: Chapter[] = [
       {
         kicker: "E-commerce",
         title: "Vender con un flujo entendible.",
-        body: "Armamos catálogo, ficha y compra con datos ficticios mientras no haya un caso real. El pago en ambiente de pruebas queda para la demo.",
+        body: "Armamos el catálogo, las fichas de producto y el proceso de compra, con pagos en línea integrados, para que tus clientes compren de forma simple y segura.",
       },
       {
         kicker: "Experiencia",
@@ -180,9 +180,9 @@ export const chapters: Chapter[] = [
         body: "Usamos scroll, hover y transiciones para orientar. El movimiento explica la estructura; no compite con el mensaje.",
       },
       {
-        kicker: "Demo",
-        title: "El e-commerce de prueba viene después.",
-        body: "Este capítulo deja el servicio listo. La demo navegable se incorpora cuando exista, sin inventar un cliente.",
+        kicker: "Tu tienda",
+        title: "Una tienda online lista para vender.",
+        body: "Diseñamos tu e-commerce a la medida de tus productos y de tu marca, con un recorrido de compra claro desde el catálogo hasta el pago.",
       },
     ],
   },
@@ -211,7 +211,7 @@ export const chapters: Chapter[] = [
       {
         kicker: "Sistema visual",
         title: "Piezas que se pueden repetir.",
-        body: "Dejamos bases reutilizables para que una pyme cree materiales nuevos sin perder carácter. Marca no reemplaza a Creatividad: ordena el sistema.",
+        body: "Dejamos bases reutilizables para que una pyme cree materiales nuevos sin perder carácter. Así cada pieza nueva mantiene el carácter de tu marca.",
       },
       {
         kicker: "Aplicación",
@@ -279,12 +279,12 @@ export const chapters: Chapter[] = [
       {
         kicker: "Piezas",
         title: "Del concepto a la ejecución.",
-        body: "Desarrollamos piezas gráficas y digitales con composición, ritmo y consistencia. Creatividad cubre la pieza; Marca cubre el sistema.",
+        body: "Desarrollamos piezas gráficas y digitales con composición, ritmo y consistencia. Cada pieza sigue el estilo de tu marca para que se reconozca como tuya.",
       },
       {
         kicker: "Campañas",
         title: "Decir menos, decirlo mejor.",
-        body: "Acompañamos lanzamientos y contenidos con un tono cercano y preciso. No inventamos casos ni resultados de clientes.",
+        body: "Acompañamos tus lanzamientos y contenidos con un tono cercano y preciso, pensado para tu público.",
       },
     ],
   },

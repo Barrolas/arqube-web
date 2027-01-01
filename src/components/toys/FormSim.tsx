@@ -224,7 +224,7 @@ export function FormSim() {
   return (
     <figure className={styles.sim}>
       <figcaption className={styles.caption}>
-        Simulación · cursor ficticio · no genera contenido real
+        Demostración · generación de fichas de ejemplo
       </figcaption>
       <div className={styles.window} aria-hidden="true" ref={windowRef}>
         <div className={styles.chrome}>

@@ -323,7 +323,7 @@ export function WhatsAppSim() {
   return (
     <figure className={styles.sim}>
       <figcaption className={styles.caption}>
-        Simulación · WhatsApp ficticio · no recibe mensajes
+        Demostración · WhatsApp de atención de ejemplo
       </figcaption>
       <div className={styles.window} aria-hidden="true" ref={windowRef}>
         <div className={styles.header}>

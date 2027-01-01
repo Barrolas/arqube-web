@@ -1,0 +1,215 @@
+.sim {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  max-width: 560px;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+.window {
+  display: grid;
+  grid-template-rows: auto 292px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.chrome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chromeMark {
+  width: 22px;
+  height: auto;
+}
+
+.botMark {
+  width: 27.5px;
+  height: auto;
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 292px;
+  padding: 16px;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.32s ease;
+}
+
+.leaving {
+  opacity: 0;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.userRow {
+  justify-content: flex-end;
+}
+
+.botRow {
+  justify-content: flex-start;
+}
+
+.avatar {
+  display: grid;
+  place-items: start center;
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+}
+
+.userAvatar {
+  color: var(--ink);
+  font-size: 27.5px;
+  line-height: 1;
+}
+
+.botAvatar {
+  width: 35px;
+  height: 40px;
+}
+
+.bubble {
+  max-width: calc(86% - 43px);
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.user {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.bot {
+  background: color-mix(in srgb, #3dcfc4 28%, var(--white));
+  color: var(--ink);
+}
+
+.sim .user {
+  max-width: calc(86% - 43px);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--white);
+}
+
+.sim .bot {
+  max-width: calc(86% - 43px);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.source {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  animation: fadeIn 0.28s ease;
+}
+
+.typing {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 22px;
+}
+
+.typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: blink 0.9s ease-in-out infinite;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.caret {
+  display: inline-block;
+  width: 1px;
+  height: 0.95em;
+  margin-left: 2px;
+  background: currentColor;
+  vertical-align: -0.12em;
+  animation: caret 0.9s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing span,
+  .caret,
+  .source,
+  .thread {
+    animation: none;
+    transition: none;
+  }
+}

@@ -17,7 +17,7 @@ El discurso híbrido junta:
 - acompañamiento a pymes,
 - seguridad como **sello de cada solución**.
 
-Arqube **no** se presenta como empresa de ciberseguridad. La seguridad se implementa en cada entrega: revisión, datos cuidados, sin prometer seguridad total.
+La seguridad se implementa en cada entrega: revisión, datos cuidados, accesos definidos y trabajo dentro del perímetro de la solución. Ese es el alcance de nuestra seguridad.
 
 La gráfica actual del sitio se mantiene: grilla, menú bento, cubo, color, motion e interacción. Cambia el contenido, no el sistema visual.
 
@@ -32,7 +32,7 @@ El menú tiene 8 cuadros: 7 de contenido y 1 de contacto.
 | # | Slug propuesto | Baldosa | Capítulo | Rol |
 |---|---|---|---|---|
 | 01 | `estudio` | Estudio | Estudio | Quiénes somos y qué hacemos |
-| 02 | `ia` | IA | IA | Chatbots, asistentes, GEO |
+| 02 | `ia` | IA | IA | Chatbots, generación, datos propios, seguridad, RAG, asistentes, GEO |
 | 03 | `automatizacion` | Automatización | Automatización | Procesos, inventario, integraciones |
 | 04 | `sitios` | Sitios | Sitios | Web, e-commerce, demos futuras |
 | 05 | `marca` | Marca | Marca | Identidad, voz y sistema visual |
@@ -90,10 +90,18 @@ Sitio Arqube
 │   ├── Cómo trabajamos
 │   └── Pilares
 ├── 02 IA
+│   ├── Diagrama datalake, medallion, RAG y uso
 │   ├── Chatbots
+│   │   └── Demo simulada de WhatsApp para clientes
+│   ├── Generación
+│   │   └── Demo simulada de generación con cursor y botón IA
+│   ├── Datos propios
+│   │   └── Demo simulada de chat con datos propios
+│   ├── Seguridad
+│   │   └── Animación del perímetro cloud
+│   ├── RAG
 │   ├── Asistentes
-│   ├── GEO
-│   └── Demo futura
+│   └── GEO
 ├── 03 Automatización
 │   ├── Procesos
 │   ├── Inventario
@@ -135,7 +143,7 @@ Frase de trabajo: “IA, software y diseño para pymes que quieren operar mejor,
 Quiénes somos, público pyme, qué hacemos, método (diagnóstico, implementación, mantención) y pilares: inteligencia, ingeniería, confianza y creatividad. Mencionar la seguridad como sello, no como servicio.
 
 **02 IA**  
-Chatbots y asistentes. GEO como línea posible, todavía por evaluar. Aquí irá después la demo con chatbot.
+Chatbots y asistentes. Datalakes, capa medallion, capas semánticas y RAG para conversar con datos propios y reducir alucinaciones. Las soluciones corren en entornos cloud perimetrizados, con la información dentro del perímetro de la nube. Generación de contenido en fichas y formularios: prompt, botón de IA, títulos y descripciones para revisar. Demos simuladas: WhatsApp de atención a clientes, generación con cursor ficticio, chat interno con datos propios y una animación del perímetro cloud. Sin interacción real. GEO como línea posible, todavía por evaluar.
 
 **03 Automatización**  
 Procesos repetitivos, inventario, formularios, datos e integraciones. Pagos con Transbank/Webpay y Mercado Pago: por investigar.
@@ -159,7 +167,7 @@ Un mensaje con contexto, plazo y lo que ya existe. El correo del sitio (`hola@ar
 
 - No rehacer la gráfica ni el menú bento.
 - No definir todavía la disposición interna de cada capítulo (`WEB-MODULOS-01`).
-- No construir las demos (`WEB-DEMOS-01`, `DEMO-ECOM-01`, `DEMO-CHATBOT-01`, `DEMO-TERCERA-01`).
+- No construir las demos de e-commerce ni otras piezas (`WEB-DEMOS-01`, `DEMO-ECOM-01`, `DEMO-TERCERA-01`). Las demos de IA son simulaciones visuales, no un chatbot ni un generador operable.
 - No inventar casos reales ni datos de clientes.
 
 ## Cómo implementar `WEB-CONTENIDO-01`

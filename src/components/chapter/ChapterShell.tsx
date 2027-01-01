@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { Mark } from "@/components/brand/Mark";
 import { StageBackdrop } from "@/components/grid/StageBackdrop";
+import { RagDiagram } from "@/components/chapter/RagDiagram";
 import { site, type Chapter } from "@/content/site";
 import {
   HOME_INTRO_HREF,
@@ -22,6 +23,18 @@ const TypeToy = dynamic(() =>
 );
 const BezierToy = dynamic(() =>
   import("@/components/toys/BezierToy").then((mod) => mod.BezierToy),
+);
+const ChatSim = dynamic(() =>
+  import("@/components/toys/ChatSim").then((mod) => mod.ChatSim),
+);
+const FormSim = dynamic(() =>
+  import("@/components/toys/FormSim").then((mod) => mod.FormSim),
+);
+const WhatsAppSim = dynamic(() =>
+  import("@/components/toys/WhatsAppSim").then((mod) => mod.WhatsAppSim),
+);
+const PerimeterSim = dynamic(() =>
+  import("@/components/toys/PerimeterSim").then((mod) => mod.PerimeterSim),
 );
 
 export function ChapterShell({ chapter }: { chapter: Chapter }) {
@@ -81,6 +94,7 @@ export function ChapterShell({ chapter }: { chapter: Chapter }) {
               <BezierToy />
             </div>
           ) : null}
+          {chapter.slug === "ia" ? <RagDiagram /> : null}
 
           <div className={styles.sections}>
             {chapter.sections.map((section) => (
@@ -88,6 +102,26 @@ export function ChapterShell({ chapter }: { chapter: Chapter }) {
                 <p className={styles.kicker}>{section.kicker}</p>
                 <h2>{section.title}</h2>
                 <p>{section.body}</p>
+                {chapter.slug === "ia" && section.kicker === "Chatbots" ? (
+                  <div className={styles.toySlot}>
+                    <WhatsAppSim />
+                  </div>
+                ) : null}
+                {chapter.slug === "ia" && section.kicker === "Generación" ? (
+                  <div className={styles.toySlot}>
+                    <FormSim />
+                  </div>
+                ) : null}
+                {chapter.slug === "ia" && section.kicker === "Datos propios" ? (
+                  <div className={styles.toySlot}>
+                    <ChatSim />
+                  </div>
+                ) : null}
+                {chapter.slug === "ia" && section.kicker === "Seguridad" ? (
+                  <div className={styles.toySlot}>
+                    <PerimeterSim />
+                  </div>
+                ) : null}
               </section>
             ))}
           </div>

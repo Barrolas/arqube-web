@@ -1,0 +1,196 @@
+.figure {
+  display: grid;
+  gap: 18px;
+  margin: 40px 0 0;
+  max-width: 980px;
+}
+
+.caption,
+.layerTitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+.layer {
+  display: grid;
+  gap: 12px;
+}
+
+.flow,
+.medals,
+.uses {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.medals {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.uses {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.step,
+.medal,
+.use {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-height: 148px;
+  padding: 14px 12px 16px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.step:not(:last-child)::after,
+.medal:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -10px;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  background: color-mix(in srgb, var(--white) 55%, transparent);
+}
+
+.glyph {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.step strong,
+.medal strong,
+.use strong {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.6vw, 20px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.step span:last-child,
+.medal span:last-child,
+.use span:last-child {
+  font-size: 13px;
+  line-height: 1.35;
+  color: color-mix(in srgb, currentColor 74%, transparent);
+}
+
+.fuentes {
+  background: color-mix(in srgb, #7eb6d9 28%, transparent);
+}
+
+.lago {
+  background: color-mix(in srgb, #3dcfc4 28%, transparent);
+}
+
+.capa {
+  background: color-mix(in srgb, #e2c15a 30%, transparent);
+}
+
+.rag {
+  background: color-mix(in srgb, #8fd4c8 32%, transparent);
+}
+
+.chat {
+  background: color-mix(in srgb, #161311 10%, transparent);
+}
+
+.bronce {
+  background: color-mix(in srgb, #c4844a 28%, transparent);
+}
+
+.plata {
+  background: color-mix(in srgb, #9aa6b2 30%, transparent);
+}
+
+.oro {
+  background: color-mix(in srgb, #d4b24a 34%, transparent);
+}
+
+.use {
+  min-height: 0;
+  background: color-mix(in srgb, #3dcfc4 16%, transparent);
+}
+
+.perimeter {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 10px 12px;
+  align-items: start;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, #2f5d8c 35%, transparent);
+  background: color-mix(in srgb, #7eb6d9 22%, transparent);
+}
+
+.perimeter strong {
+  grid-column: 1 / -1;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2vw, 24px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.perimeter span:last-child {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 1.4;
+  color: color-mix(in srgb, currentColor 78%, transparent);
+}
+
+.note {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: color-mix(in srgb, currentColor 78%, transparent);
+}
+
+@media (max-width: 991px) {
+  .flow,
+  .medals,
+  .uses {
+    grid-template-columns: 1fr;
+  }
+
+  .step,
+  .medal {
+    min-height: 0;
+  }
+
+  .step:not(:last-child)::after,
+  .medal:not(:last-child)::after {
+    top: auto;
+    right: auto;
+    left: 22px;
+    bottom: -10px;
+    width: 1px;
+    height: 10px;
+  }
+}

@@ -12,8 +12,33 @@ export function TileVisual({ id }: { id: TileId }) {
           <circle cx="146" cy="30" r="4" />
         </svg>
       );
-    case "creatividad":
-      return <div className={styles.quote}>“</div>;
+    case "ia":
+      return (
+        <svg className={styles.visual} viewBox="0 0 160 90" aria-hidden="true">
+          <circle cx="36" cy="45" r="10" />
+          <circle cx="80" cy="28" r="10" />
+          <circle cx="80" cy="62" r="10" />
+          <circle cx="124" cy="45" r="10" />
+          <path d="M46 45 H70 M90 28 H114 M90 62 H114 M80 38 V52" />
+        </svg>
+      );
+    case "automatizacion":
+      return (
+        <div className={styles.locks} aria-hidden="true">
+          <span />
+          <span />
+        </div>
+      );
+    case "sitios":
+      return (
+        <svg className={styles.visual} viewBox="0 0 160 90" aria-hidden="true">
+          <rect x="22" y="16" width="116" height="58" rx="4" />
+          <path d="M22 32 H138" />
+          <circle cx="34" cy="24" r="2.4" />
+          <circle cx="44" cy="24" r="2.4" />
+          <circle cx="54" cy="24" r="2.4" />
+        </svg>
+      );
     case "marca":
       return (
         <svg className={styles.visual} viewBox="0 0 120 90" aria-hidden="true">
@@ -21,15 +46,6 @@ export function TileVisual({ id }: { id: TileId }) {
           <path d="M60 16 V78" />
           <path d="M20 62 H100" />
         </svg>
-      );
-    case "diseno":
-      return <div className={styles.aa}>Aa</div>;
-    case "digital":
-      return (
-        <div className={styles.locks} aria-hidden="true">
-          <span />
-          <span />
-        </div>
       );
     case "software":
       return (
@@ -40,14 +56,8 @@ export function TileVisual({ id }: { id: TileId }) {
           <span />
         </div>
       );
-    case "motion":
-      return (
-        <svg className={styles.visual} viewBox="0 0 160 90" aria-hidden="true">
-          <path d="M12 74 C48 74, 58 18, 148 18" />
-          <circle cx="12" cy="74" r="4" />
-          <circle cx="148" cy="18" r="4" />
-        </svg>
-      );
+    case "creatividad":
+      return <div className={styles.quote}>“</div>;
     case "contacto":
       return <div className={styles.mail}>hola@</div>;
   }

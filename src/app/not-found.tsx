@@ -7,7 +7,7 @@ import styles from "./not-found.module.css";
 
 export default function NotFound() {
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} paperSurface`}>
       <div className={styles.copy}>
         <Mark className={styles.mark} />
         <Wordmark as="p" className={styles.brand} />

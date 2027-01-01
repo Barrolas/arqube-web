@@ -8,7 +8,7 @@ const siteUrl = githubPages
   : "http://localhost:3000";
 
 const siteDescription =
-  "Estudio de soluciones creativas, digitales y de software. Marca, diseño, sitios y producto en un mismo sistema.";
+  "Estudio creativo-tecnológico para pymes. IA, automatización, sitios, marca y software, con seguridad en cada entrega.";
 
 export const shareImage = {
   url: "/arqube-og.png",

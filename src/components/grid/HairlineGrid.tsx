@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { canvasRatio } from "@/lib/canvas";
 import styles from "./HairlineGrid.module.css";
 
 type HairlineGridProps = {
@@ -12,6 +13,7 @@ type Cell = {
   col: number;
   x: number;
   y: number;
+  corners: Array<[number, number]>;
 };
 
 function hexCorners(cx: number, cy: number, r: number) {
@@ -29,14 +31,18 @@ function buildCells(width: number, height: number, radius: number) {
   const cols = Math.ceil(width / stepX) + 3;
   const rows = Math.ceil(height / stepY) + 3;
   const cells: Cell[] = [];
+  const cornerRadius = radius * 0.98;
 
   for (let row = -1; row < rows; row += 1) {
     for (let col = -1; col < cols; col += 1) {
+      const x = col * stepX + (row % 2 ? stepX / 2 : 0);
+      const y = row * stepY;
       cells.push({
         row,
         col,
-        x: col * stepX + (row % 2 ? stepX / 2 : 0),
-        y: row * stepY,
+        x,
+        y,
+        corners: hexCorners(x, y, cornerRadius),
       });
     }
   }
@@ -69,8 +75,6 @@ function hexNeighborCoords(row: number, col: number): Array<[number, number]> {
     [row + 1, col + 1],
   ];
 }
-
-const INK_SOFT = { r: 78, g: 74, b: 70 };
 
 /** Alineados a --cyan / --magenta / --yellow (hover más luminoso que la tinta de papel). */
 const CMY = [
@@ -179,9 +183,11 @@ export function HairlineGrid({ dimmed = false }: HairlineGridProps) {
   const cellsRef = useRef<Cell[]>([]);
   const pointer = useRef({ x: -9999, y: -9999 });
   const dimmedRef = useRef(dimmed);
+  const redrawRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     dimmedRef.current = dimmed;
+    redrawRef.current?.();
   }, [dimmed]);
 
   useEffect(() => {
@@ -190,15 +196,21 @@ export function HairlineGrid({ dimmed = false }: HairlineGridProps) {
     const context = canvas.getContext("2d");
     if (!context) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduced = motion.matches;
     let frame = 0;
     let radius = 26;
     let lastDrawTime = performance.now();
+    let rect = canvas.getBoundingClientRect();
     const hoverStrength = new Map<string, number>();
 
+    const syncRect = () => {
+      rect = canvas.getBoundingClientRect();
+    };
+
     const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      const ratio = window.devicePixelRatio || 1;
+      syncRect();
+      const ratio = canvasRatio();
       canvas.width = Math.round(rect.width * ratio);
       canvas.height = Math.round(rect.height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -214,7 +226,7 @@ export function HairlineGrid({ dimmed = false }: HairlineGridProps) {
       width: number,
       height: number,
     ) => {
-      const { x, y } = cell;
+      const { x, y, corners } = cell;
       if (x < -radius * 2 || y < -radius * 2 || x > width + radius * 2 || y > height + radius * 2) {
         return;
       }
@@ -226,7 +238,6 @@ export function HairlineGrid({ dimmed = false }: HairlineGridProps) {
           Math.sin(time * 0.45 + cell.row * 0.55 + cell.col * 0.35);
       const base = dimmedRef.current ? 0.035 : 0.07;
       const alpha = base * wave;
-      const corners = hexCorners(x, y, radius * 0.98);
 
       context.beginPath();
       context.moveTo(corners[0][0], corners[0][1]);
@@ -348,11 +359,28 @@ export function HairlineGrid({ dimmed = false }: HairlineGridProps) {
         );
       });
 
-      if (!reduced) frame = requestAnimationFrame(draw);
+      if (!reduced && !document.hidden) {
+        frame = requestAnimationFrame(draw);
+      }
+    };
+
+    const stopLoop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
+    const paint = () => {
+      stopLoop();
+      draw(performance.now());
+    };
+
+    redrawRef.current = () => {
+      if (reduced || document.hidden) {
+        draw(performance.now());
+      }
     };
 
     const onPointer = (event: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
       pointer.current = {
         x: event.clientX - rect.left,
         y: event.clientY - rect.top,
@@ -365,17 +393,42 @@ export function HairlineGrid({ dimmed = false }: HairlineGridProps) {
       if (reduced) draw(performance.now());
     };
 
+    const onVisibility = () => {
+      if (document.hidden) {
+        stopLoop();
+        return;
+      }
+      paint();
+    };
+
+    const onMotionChange = () => {
+      reduced = motion.matches;
+      paint();
+    };
+
+    const onResize = () => {
+      resize();
+      paint();
+    };
+
     resize();
-    draw(performance.now());
-    window.addEventListener("resize", resize);
+    paint();
+    window.addEventListener("resize", onResize);
+    window.addEventListener("scroll", syncRect, { passive: true });
     window.addEventListener("pointermove", onPointer, { passive: true });
     window.addEventListener("pointerleave", onLeave);
+    document.addEventListener("visibilitychange", onVisibility);
+    motion.addEventListener("change", onMotionChange);
 
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
+      redrawRef.current = null;
+      stopLoop();
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", syncRect);
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("pointerleave", onLeave);
+      document.removeEventListener("visibilitychange", onVisibility);
+      motion.removeEventListener("change", onMotionChange);
     };
   }, []);
 

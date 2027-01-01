@@ -8,6 +8,7 @@ type MarkProps = {
   title?: string;
   animated?: boolean;
   hub?: boolean;
+  paused?: boolean;
 };
 
 export function Mark({
@@ -15,12 +16,13 @@ export function Mark({
   title = "Arqube",
   animated = false,
   hub = false,
+  paused = false,
 }: MarkProps) {
   return (
     <svg
       className={`${styles.mark} ${animated ? styles.animated : ""} ${
         hub ? styles.hub : ""
-      } ${className ?? ""}`}
+      } ${hub && paused ? styles.hubPaused : ""} ${className ?? ""}`}
       viewBox={MARK_VIEW_BOX}
       role="img"
       aria-label={title}

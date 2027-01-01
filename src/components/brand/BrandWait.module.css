@@ -1,0 +1,22 @@
+.wait {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  background-color: transparent;
+  color: var(--ink);
+}
+
+.mark {
+  width: clamp(64px, 10vw, 92px);
+  height: auto;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}

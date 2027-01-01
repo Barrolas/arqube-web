@@ -124,7 +124,7 @@ Then("veo el hero de la home", async function (this: BrowserWorld) {
     const url = await this.driver.getCurrentUrl();
     return !url.includes("vista=menu");
   }, 15_000);
-  await waitForText(this.driver, "Soluciones creativas, digitales y de software");
+  await waitForText(this.driver, "IA, software y diseño para pymes");
   await waitForVisible(
     this.driver,
     By.xpath("//a[normalize-space()='Contacto']"),
@@ -155,7 +155,7 @@ Then(
         const link = arguments[0];
         const card = link.closest('[class*="hero"]');
         const lead = [...document.querySelectorAll('p')].find((node) =>
-          node.textContent?.includes('Soluciones creativas'),
+          node.textContent?.includes('IA, software y diseño'),
         );
         const linkBox = link.getBoundingClientRect();
         const cardBox = card.getBoundingClientRect();
@@ -196,7 +196,7 @@ Then(
       await tileCenterY(this, first),
       await tileCenterY(this, second),
     );
-    const core = await tileCenterY(this, "Creatividad");
+    const core = await tileCenterY(this, "IA");
     assert.ok(top < core, `${first} y ${second} deberían quedar sobre el núcleo`);
   },
 );
@@ -208,7 +208,7 @@ Then(
       await tileCenterY(this, first),
       await tileCenterY(this, second),
     );
-    const core = await tileCenterY(this, "Creatividad");
+    const core = await tileCenterY(this, "IA");
     assert.ok(bottom > core, `${first} y ${second} deberían quedar bajo el núcleo`);
   },
 );

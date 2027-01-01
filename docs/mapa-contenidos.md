@@ -1,0 +1,174 @@
+# Mapa de contenidos del sitio
+
+> **Estado:** definido para implementar. El copy de este documento es **dummy**.
+> **Tarea de backlog:** `WEB-CONTENIDO-01` en `arqube-master/registry/backlog.yaml`.
+> **Repo de ejecución:** `arqube-web`.
+
+Este documento deja la premisa, las 8 casillas y el árbol de la página para adaptar el contenido sin rehacer la gráfica.
+
+## Premisa
+
+Arqube es un estudio creativo-tecnológico para pymes, microempresas y startups.
+
+El discurso híbrido junta:
+
+- IA, automatización y software,
+- diseño y soluciones creativas,
+- acompañamiento a pymes,
+- seguridad como **sello de cada solución**.
+
+Arqube **no** se presenta como empresa de ciberseguridad. La seguridad se implementa en cada entrega: revisión, datos cuidados, sin prometer seguridad total.
+
+La gráfica actual del sitio se mantiene: grilla, menú bento, cubo, color, motion e interacción. Cambia el contenido, no el sistema visual.
+
+Referencia de experiencia: [brand.dropbox.com](https://brand.dropbox.com/). Allá, **Framework** explica quiénes son y cómo trabajan. En Arqube, ese rol lo cumple **Estudio**.
+
+El contenido vive en [`src/content/site.ts`](../src/content/site.ts). Las baldosas del menú son Estudio, IA, Automatización, Sitios, Marca, Software, Creatividad y Contacto.
+
+## Las 8 casillas
+
+El menú tiene 8 cuadros: 7 de contenido y 1 de contacto.
+
+| # | Slug propuesto | Baldosa | Capítulo | Rol |
+|---|---|---|---|---|
+| 01 | `estudio` | Estudio | Estudio | Quiénes somos y qué hacemos |
+| 02 | `ia` | IA | IA | Chatbots, asistentes, GEO |
+| 03 | `automatizacion` | Automatización | Automatización | Procesos, inventario, integraciones |
+| 04 | `sitios` | Sitios | Sitios | Web, e-commerce, demos futuras |
+| 05 | `marca` | Marca | Marca | Identidad, voz y sistema visual |
+| 06 | `software` | Software | Software | Apps, paneles, sistemas a medida |
+| 07 | `creatividad` | Creatividad | Soluciones creativas | Diseño, piezas y soluciones creativas |
+| 08 | `contacto` | Contacto | Contacto | Cierre comercial |
+
+Pymes no es una casilla: es el público. Va en el hero, en Estudio y en Contacto.
+
+**Marca** y **Creatividad** no se pisan:
+
+- Marca: cómo se ve y se lee la empresa.
+- Creatividad: piezas, campañas, interfaces y diseño aplicado.
+
+## Árbol de navegación
+
+```
+Visitante
+└── Home intro
+    ├── Scroll → Menú bento
+    ├── Pestaña Contacto → /contacto
+    └── Menú
+        ├── Hub central → volver a intro
+        ├── 01 Estudio
+        ├── 02 IA
+        ├── 03 Automatización
+        ├── 04 Sitios
+        ├── 05 Marca
+        ├── 06 Software
+        ├── 07 Creatividad
+        └── 08 Contacto
+
+Cada capítulo
+├── Marca → volver al menú (?vista=menu)
+├── Inicio → volver a intro
+└── Sigue explorando → menú
+
+Ruta inexistente → 404 → menú o inicio
+```
+
+## Árbol de contenidos dummy
+
+```
+Sitio Arqube
+├── Intro
+│   ├── Marca y cubo
+│   ├── Frase híbrida
+│   ├── Contacto
+│   └── Scroll al menú
+├── Menú bento (8 casillas)
+├── 01 Estudio
+│   ├── Quiénes somos
+│   ├── Para quién
+│   ├── Qué hacemos
+│   ├── Cómo trabajamos
+│   └── Pilares
+├── 02 IA
+│   ├── Chatbots
+│   ├── Asistentes
+│   ├── GEO
+│   └── Demo futura
+├── 03 Automatización
+│   ├── Procesos
+│   ├── Inventario
+│   ├── Integraciones
+│   └── Pagos
+├── 04 Sitios
+│   ├── Sitio corporativo
+│   ├── E-commerce
+│   ├── Experiencia
+│   └── Demo futura
+├── 05 Marca
+│   ├── Identidad
+│   ├── Voz
+│   ├── Sistema visual
+│   └── Aplicación
+├── 06 Software
+│   ├── Apps y paneles
+│   ├── Sistemas internos
+│   ├── Arquitectura
+│   └── Traspaso
+├── 07 Creatividad
+│   ├── Soluciones creativas
+│   ├── Diseño
+│   ├── Piezas
+│   └── Campañas
+├── 08 Contacto
+│   ├── Formulario
+│   ├── Correo
+│   └── Siguiente paso
+└── 404
+```
+
+## Copy dummy por módulo
+
+**Intro**  
+Frase de trabajo: “IA, software y diseño para pymes que quieren operar mejor, verse claras y crecer con seguridad.”
+
+**01 Estudio**  
+Quiénes somos, público pyme, qué hacemos, método (diagnóstico, implementación, mantención) y pilares: inteligencia, ingeniería, confianza y creatividad. Mencionar la seguridad como sello, no como servicio.
+
+**02 IA**  
+Chatbots y asistentes. GEO como línea posible, todavía por evaluar. Aquí irá después la demo con chatbot.
+
+**03 Automatización**  
+Procesos repetitivos, inventario, formularios, datos e integraciones. Pagos con Transbank/Webpay y Mercado Pago: por investigar.
+
+**04 Sitios**  
+Sitios y e-commerce. Aquí irá después la demo de e-commerce.
+
+**05 Marca**  
+Identidad, voz y sistema visual.
+
+**06 Software**  
+Herramientas, paneles y sistemas a medida.
+
+**07 Creatividad**  
+Soluciones creativas y diseño: piezas, campañas e interfaces. Sustituye a la antigua idea de una casilla de Seguridad.
+
+**08 Contacto**  
+Un mensaje con contexto, plazo y lo que ya existe. El correo del sitio (`hola@arqube.com`) y el de master (`arqube.dev@gmail.com`) siguen por unificar (`WEB-CORREO-01`).
+
+## Qué no entra en esta tarea
+
+- No rehacer la gráfica ni el menú bento.
+- No definir todavía la disposición interna de cada capítulo (`WEB-MODULOS-01`).
+- No construir las demos (`WEB-DEMOS-01`, `DEMO-ECOM-01`, `DEMO-CHATBOT-01`, `DEMO-TERCERA-01`).
+- No inventar casos reales ni datos de clientes.
+
+## Cómo implementar `WEB-CONTENIDO-01`
+
+1. Trabajar en la rama `dev` de `arqube-web`.
+2. Reemplazar slugs, textos y baldosas en `src/content/site.ts`.
+3. Ajustar visuales de baldosa, juguetes de capítulo y pruebas E2E que nombren las rutas actuales.
+4. Mantener 8 capítulos y la navegación intro → menú → capítulo.
+5. Dejar el copy dummy, listo para reemplazar cuando existan contenidos reales.
+6. Pasar lint, typecheck y E2E antes del pull request a `main`.
+
+Cuando el contenido esté en el sitio, actualizar `WEB-CONTENIDO-01` en el backlog de `arqube-master`.

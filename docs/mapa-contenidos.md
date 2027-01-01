@@ -140,7 +140,7 @@ Sitio Arqube
 Frase de trabajo: “IA, software y diseño para pymes que quieren operar mejor, verse claras y crecer con seguridad.”
 
 **01 Estudio**  
-Quiénes somos, público pyme, qué hacemos, método (diagnóstico, implementación, mantención) y pilares: inteligencia, ingeniería, confianza y creatividad. Mencionar la seguridad como sello, no como servicio.
+Quiénes somos, público pyme, qué hacemos, método (diagnóstico, implementación, mantención) y pilares: inteligencia, ingeniería, confianza y creatividad. Mencionar la seguridad como sello: diseñamos cada solución con la seguridad desde el inicio, cuidando los datos, el alcance de cada acceso y el traspaso.
 
 **02 IA**  
 Chatbots y asistentes. Datalakes, capa medallion, capas semánticas y RAG para conversar con datos propios y reducir alucinaciones. Las soluciones corren en entornos cloud perimetrizados, con la información dentro del perímetro de la nube. Generación de contenido en fichas y formularios: prompt, botón de IA, títulos y descripciones para revisar. Demos simuladas: WhatsApp de atención a clientes, generación con cursor ficticio, chat interno con datos propios y una animación del perímetro cloud. Sin interacción real. GEO como línea posible, todavía por evaluar.

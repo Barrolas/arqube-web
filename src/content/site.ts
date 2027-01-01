@@ -65,7 +65,7 @@ export const chapters: Chapter[] = [
       {
         kicker: "Pilares",
         title: "Inteligencia, ingeniería, confianza y creatividad.",
-        body: "La seguridad es sello de cada solución. En cada entrega definimos accesos, alcance y traspaso de datos, y dejamos la información cuidada dentro del entorno de trabajo.",
+        body: "Diseñamos cada solución con la seguridad desde el inicio: cuidamos tus datos, el alcance de cada acceso y el traspaso.",
       },
     ],
   },

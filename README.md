@@ -1,6 +1,8 @@
 # Arqube
 
-Base del sitio del estudio Arqube: soluciones creativas, digitales y de software.
+Base del sitio del estudio Arqube: IA, software y diseño para pymes.
+
+El mapa de contenidos y las 8 casillas están en [docs/mapa-contenidos.md](docs/mapa-contenidos.md).
 
 La experiencia toma como referencia el sistema visual de un brand site interactivo —grilla, baldosas, scroll y microinteracciones— con identidad, color y contenido propios.
 

@@ -1,16 +1,10 @@
 import { Suspense } from "react";
+import { BrandWait } from "@/components/brand/BrandWait";
 import { HomeGate } from "@/components/home/HomeGate";
 
 export default function HomePage() {
   return (
-    <Suspense
-      fallback={
-        <div
-          style={{ minHeight: "100vh", background: "var(--paper)" }}
-          aria-hidden="true"
-        />
-      }
-    >
+    <Suspense fallback={<BrandWait />}>
       <HomeGate />
     </Suspense>
   );

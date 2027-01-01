@@ -1,6 +1,6 @@
 .track {
   height: 320vh;
-  background: var(--paper);
+  background-color: transparent;
 }
 
 .reduced {
@@ -12,7 +12,7 @@
   top: 0;
   height: 100vh;
   overflow: hidden;
-  background: var(--paper);
+  background-color: transparent;
   isolation: isolate;
 }
 
@@ -56,15 +56,17 @@
     background-color var(--tile-transition),
     color var(--tile-transition),
     border-radius var(--tile-transition);
+}
+
+.moving .tile {
   will-change: transform;
 }
 
-.tileIndex,
-.tileTitle {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.tileVisual {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  min-height: 0;
 }
 
 .tileTitle {
@@ -122,6 +124,9 @@
 .heroCrossfade {
   position: relative;
   transform-origin: center center;
+}
+
+.moving .heroCrossfade {
   will-change: opacity, transform;
 }
 
@@ -312,11 +317,24 @@
     max-height: 344px;
   }
 
-  .heroScrollRail {
-    left: calc(100% + clamp(8px, 2vw, 14px));
-  }
-
   .heroIntro .heroGrid {
     grid-template-rows: auto minmax(225px, 1fr) auto;
+  }
+}
+
+@media (max-width: 991px), (pointer: coarse) {
+  .heroScrollRail {
+    left: auto;
+    right: clamp(6px, 1.8vw, 12px);
+    z-index: 5;
+  }
+}
+
+@media (max-width: 991px) {
+  .heroScrollRail {
+    bottom: calc(
+      var(--hero-pad) + 44px + (clamp(14px, 3.2vw, 22px) * 1.25)
+    );
+    height: auto;
   }
 }

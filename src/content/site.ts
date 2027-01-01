@@ -1,11 +1,11 @@
 export type TileId =
   | "estudio"
-  | "creatividad"
+  | "ia"
+  | "automatizacion"
+  | "sitios"
   | "marca"
-  | "diseno"
-  | "digital"
   | "software"
-  | "motion"
+  | "creatividad"
   | "contacto";
 
 export type ChapterSection = {
@@ -29,7 +29,7 @@ export type Chapter = {
 
 export const site = {
   name: "Arqube",
-  tagline: "Soluciones creativas, digitales y de software.",
+  tagline: "IA, software y diseño para pymes.",
   email: "hola@arqube.com",
   location: "Chile",
 };
@@ -42,141 +42,166 @@ export const chapters: Chapter[] = [
     navLabel: "Estudio",
     eyebrow: "Quiénes somos",
     summary:
-      "Arqube diseña y construye experiencias donde la idea, la interfaz y el sistema trabajan juntos.",
+      "Somos un estudio creativo-tecnológico para pymes. Entendemos el problema, diseñamos, construimos y acompañamos.",
     tone: "dark",
     accent: "#243044",
     onAccent: "#c9d7ea",
     sections: [
       {
-        kicker: "Enfoque",
-        title: "Una sola mesa para crear y construir.",
-        body: "Juntamos dirección creativa, diseño digital y desarrollo de software para que un proyecto no se parta entre proveedores. La estrategia, la pieza visual y el producto salen del mismo criterio.",
+        kicker: "Para quién",
+        title: "Pymes, microempresas y startups.",
+        body: "Trabajamos con negocios que necesitan operar mejor, verse claros y crecer sin armar un área interna para cada herramienta. El público no es una casilla del menú: atraviesa todo el estudio.",
       },
       {
-        kicker: "Método",
-        title: "Primero el problema, después la forma.",
-        body: "Cada encargo empieza por entender qué tiene que ocurrir: una marca que se reconozca, un sitio que se recorra, un sistema que se use todos los días. La estética llega cuando esa función ya está clara.",
+        kicker: "Qué hacemos",
+        title: "IA, automatización, sitios, marca y software.",
+        body: "Juntamos soluciones técnicas y creativas en un mismo criterio. Un chatbot, un sitio o una identidad no se piensan por separado si el negocio necesita que trabajen juntos.",
       },
       {
-        kicker: "Oficio",
-        title: "Los detalles hacen el trabajo.",
-        body: "Cuidamos ritmo, tipografía, movimiento y código con el mismo rigor. Un sitio memorable se sostiene en decisiones pequeñas que se sienten, aunque no siempre se nombren.",
+        kicker: "Cómo trabajamos",
+        title: "Diagnóstico, implementación y mantención.",
+        body: "Partimos por entender procesos y presencia digital, construimos lo acordado y dejamos una base para acompañar después. La seguridad se revisa en cada entrega.",
+      },
+      {
+        kicker: "Pilares",
+        title: "Inteligencia, ingeniería, confianza y creatividad.",
+        body: "La seguridad es sello de cada solución, no un servicio de ciberseguridad. Cuidamos datos, alcance y traspaso, sin prometer seguridad total.",
       },
     ],
   },
   {
-    slug: "creatividad",
+    slug: "ia",
     index: "02",
-    title: "Creatividad",
-    navLabel: "Creatividad",
-    eyebrow: "Ideas con forma",
+    title: "IA",
+    navLabel: "IA",
+    eyebrow: "Asistencia y criterio",
     summary:
-      "Conceptos, campañas y piezas que le dan voz a una marca sin perder claridad.",
-    tone: "light",
-    accent: "#f2c14e",
-    onAccent: "#5a3b08",
-    sections: [
-      {
-        kicker: "Dirección",
-        title: "Una idea capaz de sostener un sistema.",
-        body: "Buscamos un concepto que pueda vivir en un sitio, una presentación, una pieza social o un producto. Si solo funciona en un mockup, todavía no está listo.",
-      },
-      {
-        kicker: "Narrativa",
-        title: "Decir menos, decirlo mejor.",
-        body: "Escribimos y componemos para que el mensaje se entienda rápido y se recuerde. El tono puede ser cercano, preciso o audaz, siempre alineado con la marca.",
-      },
-      {
-        kicker: "Piezas",
-        title: "Del concepto a la ejecución.",
-        body: "Desarrollamos campañas, lanzamientos y contenidos con una mirada de estudio: composición, ritmo visual y consistencia en cada formato.",
-      },
-    ],
-  },
-  {
-    slug: "marca",
-    index: "03",
-    title: "Marca",
-    navLabel: "Marca",
-    eyebrow: "Identidad",
-    summary:
-      "Sistemas visuales que ordenan cómo se ve, se lee y se siente una empresa.",
+      "Chatbots y asistentes para atender, orientar y ahorrar tiempo, con un alcance concreto.",
     tone: "light",
     accent: "#3dcfc4",
     onAccent: "#0b4a48",
     sections: [
       {
-        kicker: "Sistema",
-        title: "Una identidad que se puede usar.",
-        body: "Definimos logo, color, tipografía, iconografía y reglas de aplicación. El objetivo es que el equipo pueda crear piezas nuevas sin perder el carácter de la marca.",
+        kicker: "Chatbots",
+        title: "Una conversación útil, no un contestador.",
+        body: "Diseñamos flujos para preguntas frecuentes, derivación y captura de contexto. El bot tiene que resolver lo repetible y dejar lo delicado en manos de una persona.",
       },
       {
-        kicker: "Voz",
-        title: "Cómo habla la marca también diseña.",
-        body: "Acompañamos la identidad con criterios de lenguaje: qué se dice, qué se omite y cómo suena en cada punto de contacto.",
+        kicker: "Asistentes",
+        title: "Ayuda dentro del trabajo diario.",
+        body: "Armamos asistentes para equipos chicos: buscar información, redactar borradores o guiar un proceso interno, siempre con límites claros de lo que pueden hacer.",
       },
       {
-        kicker: "Aplicación",
-        title: "Del manual a la vida real.",
-        body: "Llevamos el sistema a sitios, presentaciones, producto y piezas comerciales. Una marca útil se reconoce incluso cuando cambia el formato.",
+        kicker: "GEO",
+        title: "Que la marca se pueda citar.",
+        body: "Evaluamos cómo ordenar contenido para que respuestas de IA reconozcan a la pyme. Esta línea sigue en evaluación y no se vende como resultado garantizado.",
+      },
+      {
+        kicker: "Demo",
+        title: "La prueba llega después.",
+        body: "Aquí irá una demo con chatbot y datos ficticios. Hasta entonces, este capítulo describe el servicio sin inventar casos reales.",
       },
     ],
   },
   {
-    slug: "diseno",
-    index: "04",
-    title: "Diseño",
-    navLabel: "Diseño",
-    eyebrow: "Interfaz y composición",
+    slug: "automatizacion",
+    index: "03",
+    title: "Automatización",
+    navLabel: "Automatización",
+    eyebrow: "Menos trabajo repetido",
     summary:
-      "Diseñamos interfaces, sitios y piezas digitales con jerarquía, ritmo y oficio.",
-    tone: "light",
-    accent: "#f05a28",
-    onAccent: "#4a1208",
-    sections: [
-      {
-        kicker: "Interfaz",
-        title: "Claridad para quien usa, carácter para quien mira.",
-        body: "Organizamos información, acciones y contenido para que cada pantalla se entienda. El diseño no decora el producto: lo hace usable.",
-      },
-      {
-        kicker: "Tipografía",
-        title: "La letra también es estructura.",
-        body: "Trabajamos escala, peso y contraste para que títulos, textos y etiquetas tengan un rol preciso. Una buena jerarquía ahorra explicación.",
-      },
-      {
-        kicker: "Sistema visual",
-        title: "Componentes que se pueden repetir.",
-        body: "Dejamos bases reutilizables: grillas, botones, tarjetas y estados. Así el sitio o el producto crece sin perder coherencia.",
-      },
-    ],
-  },
-  {
-    slug: "digital",
-    index: "05",
-    title: "Digital",
-    navLabel: "Digital",
-    eyebrow: "Presencia y experiencia",
-    summary:
-      "Sitios, plataformas y experiencias digitales pensadas para recorrerse, no solo para verse.",
+      "Procesos, inventario e integraciones para que la operación no dependa de copiar y pegar.",
     tone: "light",
     accent: "#c6e04a",
     onAccent: "#2a4a12",
     sections: [
       {
-        kicker: "Sitios",
-        title: "Una web que cuenta y convierte.",
-        body: "Diseñamos y desarrollamos sitios corporativos, de estudio y de producto. La navegación, el contenido y el movimiento trabajan para que la visita avance.",
+        kicker: "Procesos",
+        title: "Lo rutinario puede correr solo.",
+        body: "Mapeamos formularios, avisos y pasos que hoy se hacen a mano. Automatizamos lo estable y dejamos excepciones visibles para el equipo.",
+      },
+      {
+        kicker: "Inventario",
+        title: "Saber qué hay, sin planillas sueltas.",
+        body: "Ordenamos stock, movimientos y alertas para negocios que venden o producen. El objetivo es una fuente clara, no un sistema más para mantener.",
+      },
+      {
+        kicker: "Integraciones",
+        title: "Las herramientas tienen que hablarse.",
+        body: "Conectamos formularios, datos y servicios que la pyme ya usa. Cada integración entra con un alcance concreto y un responsable del dato.",
+      },
+      {
+        kicker: "Pagos",
+        title: "Cobrar en línea, cuando esté validado.",
+        body: "Transbank/Webpay y Mercado Pago están por investigar. No prometemos un medio de pago hasta revisar requisitos, costos y seguridad.",
+      },
+    ],
+  },
+  {
+    slug: "sitios",
+    index: "04",
+    title: "Sitios",
+    navLabel: "Sitios",
+    eyebrow: "Presencia y recorrido",
+    summary:
+      "Sitios y e-commerce pensados para recorrerse, entenderse y convertirse en una conversación.",
+    tone: "light",
+    accent: "#f05a28",
+    onAccent: "#4a1208",
+    sections: [
+      {
+        kicker: "Sitio corporativo",
+        title: "Una web que explica y orienta.",
+        body: "Diseñamos sitios para pymes que necesitan presentar oferta, generar confianza y dejar un siguiente paso claro. El contenido y la navegación trabajan juntos.",
+      },
+      {
+        kicker: "E-commerce",
+        title: "Vender con un flujo entendible.",
+        body: "Armamos catálogo, ficha y compra con datos ficticios mientras no haya un caso real. El pago en ambiente de pruebas queda para la demo.",
       },
       {
         kicker: "Experiencia",
         title: "Cada interacción tiene un motivo.",
-        body: "Usamos scroll, hover y transiciones para orientar, no para distraer. El movimiento explica la estructura del sitio.",
+        body: "Usamos scroll, hover y transiciones para orientar. El movimiento explica la estructura; no compite con el mensaje.",
       },
       {
-        kicker: "Contenido",
-        title: "La plataforma tiene que poder crecer.",
-        body: "Dejamos una arquitectura clara para sumar páginas, casos y servicios sin rehacer el sitio cada vez.",
+        kicker: "Demo",
+        title: "El e-commerce de prueba viene después.",
+        body: "Este capítulo deja el servicio listo. La demo navegable se incorpora cuando exista, sin inventar un cliente.",
+      },
+    ],
+  },
+  {
+    slug: "marca",
+    index: "05",
+    title: "Marca",
+    navLabel: "Marca",
+    eyebrow: "Identidad y voz",
+    summary:
+      "Cómo se ve y se lee la empresa: identidad, voz y un sistema visual que se puede usar.",
+    tone: "light",
+    accent: "#f2c14e",
+    onAccent: "#5a3b08",
+    sections: [
+      {
+        kicker: "Identidad",
+        title: "Una marca reconocible en cualquier soporte.",
+        body: "Definimos nombre visual, color, tipografía y reglas básicas. La identidad tiene que servir al equipo, no quedarse en un tablero.",
+      },
+      {
+        kicker: "Voz",
+        title: "Cómo habla la marca también diseña.",
+        body: "Acompañamos el sistema con criterios de lenguaje: qué se dice, qué se omite y cómo suena en el sitio, una propuesta o un mensaje.",
+      },
+      {
+        kicker: "Sistema visual",
+        title: "Piezas que se pueden repetir.",
+        body: "Dejamos bases reutilizables para que una pyme cree materiales nuevos sin perder carácter. Marca no reemplaza a Creatividad: ordena el sistema.",
+      },
+      {
+        kicker: "Aplicación",
+        title: "Del criterio a la vida real.",
+        body: "Llevamos la identidad a sitio, presentaciones y piezas comerciales. Una marca útil se reconoce aunque cambie el formato.",
       },
     ],
   },
@@ -185,56 +210,66 @@ export const chapters: Chapter[] = [
     index: "06",
     title: "Software",
     navLabel: "Software",
-    eyebrow: "Producto y sistemas",
+    eyebrow: "Herramientas a medida",
     summary:
-      "Construimos herramientas, plataformas y software a medida con una base técnica sólida.",
+      "Apps, paneles y sistemas internos con una base técnica clara y un traspaso posible.",
     tone: "light",
     accent: "#ff8a2a",
     onAccent: "#5a2a08",
     sections: [
       {
-        kicker: "Producto",
+        kicker: "Apps y paneles",
         title: "Software que se entiende desde el primer uso.",
         body: "Diseñamos y desarrollamos aplicaciones web, paneles y flujos internos. La interfaz y la lógica se piensan juntas.",
       },
       {
-        kicker: "Arquitectura",
-        title: "Una base que aguante el crecimiento.",
-        body: "Elegimos estructuras claras, componentes reutilizables y un código que otro equipo pueda mantener. La velocidad inicial no puede hipotecar el sistema.",
+        kicker: "Sistemas internos",
+        title: "Una herramienta para el día a día.",
+        body: "Cuando la planilla ya no alcanza, armamos un sistema acotado: roles, estados y datos que el equipo pueda mantener.",
       },
       {
-        kicker: "Integración",
-        title: "El software vive dentro de una operación.",
-        body: "Conectamos formularios, datos, autenticación y servicios externos cuando el proyecto lo necesita, siempre con un alcance concreto.",
+        kicker: "Arquitectura",
+        title: "Una base que aguante el crecimiento.",
+        body: "Elegimos estructuras claras y un código que otro equipo pueda seguir. La velocidad inicial no puede hipotecar el sistema.",
+      },
+      {
+        kicker: "Traspaso",
+        title: "La entrega incluye cómo seguir.",
+        body: "Dejamos documentación breve, accesos ordenados y una revisión de seguridad acorde al alcance. El acompañamiento posterior se acuerda aparte.",
       },
     ],
   },
   {
-    slug: "motion",
+    slug: "creatividad",
     index: "07",
-    title: "Motion",
-    navLabel: "Motion",
-    eyebrow: "Tiempo y ritmo",
+    title: "Creatividad",
+    navLabel: "Creatividad",
+    eyebrow: "Diseño aplicado",
     summary:
-      "Animación e interacción para que la marca y el producto se sientan vivos.",
+      "Soluciones creativas: piezas, campañas e interfaces que le dan forma a lo que la pyme necesita mostrar.",
     tone: "dark",
     accent: "#c9b0f0",
     onAccent: "#4a2460",
     sections: [
       {
-        kicker: "Ritmo",
-        title: "El movimiento también comunica.",
-        body: "Definimos cómo entra, se desplaza y responde cada elemento. Una curva de aceleración cambia la percepción de peso, velocidad y cuidado.",
+        kicker: "Soluciones creativas",
+        title: "Una idea que se puede construir.",
+        body: "Buscamos un concepto capaz de vivir en un sitio, una pieza o una interfaz. Si solo funciona en un mockup, todavía no está listo.",
       },
       {
-        kicker: "Interacción",
-        title: "Invitar a probar, no solo a mirar.",
-        body: "Diseñamos microinteracciones, transiciones de página y piezas animadas que hacen más clara la experiencia.",
+        kicker: "Diseño",
+        title: "Claridad para quien usa, carácter para quien mira.",
+        body: "Organizamos información, acciones y contenido. El diseño no decora el producto: lo hace usable y reconocible.",
       },
       {
-        kicker: "Sistema",
-        title: "Pocas reglas, aplicadas siempre.",
-        body: "Duraciones, easings y estados se documentan para que el motion no dependa de una sola pieza heroica, sino de un lenguaje repetible.",
+        kicker: "Piezas",
+        title: "Del concepto a la ejecución.",
+        body: "Desarrollamos piezas gráficas y digitales con composición, ritmo y consistencia. Creatividad cubre la pieza; Marca cubre el sistema.",
+      },
+      {
+        kicker: "Campañas",
+        title: "Decir menos, decirlo mejor.",
+        body: "Acompañamos lanzamientos y contenidos con un tono cercano y preciso. No inventamos casos ni resultados de clientes.",
       },
     ],
   },
@@ -252,8 +287,8 @@ export const chapters: Chapter[] = [
     sections: [
       {
         kicker: "Proyecto",
-        title: "Marca, sitio, producto o las tres cosas.",
-        body: "Trabajamos encargos puntuales y sistemas más largos. Si todavía no está definido el alcance, empezamos por ordenar el problema.",
+        title: "IA, sitio, software, marca o una mezcla.",
+        body: "Trabajamos encargos puntuales y acompañamientos más largos. Si el alcance todavía no está claro, empezamos por ordenar el problema.",
       },
       {
         kicker: "Conversación",
@@ -263,7 +298,7 @@ export const chapters: Chapter[] = [
       {
         kicker: "Estudio",
         title: "Arqube",
-        body: "Soluciones creativas, digitales y de software. Chile.",
+        body: "IA, software y diseño para pymes. Chile.",
       },
     ],
   },

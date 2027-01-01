@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { canvasRatio } from "@/lib/canvas";
 import {
   CUBE_EDGES,
   CUBE_FACES,
@@ -34,13 +35,20 @@ export function Hypercube3D({ className }: Hypercube3DProps) {
     const context = canvas.getContext("2d");
     if (!context) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduced = motion.matches;
     let frame = 0;
+    let rect = canvas.getBoundingClientRect();
     const start = performance.now();
 
+    const syncRect = () => {
+      rect = canvas.getBoundingClientRect();
+    };
+
     const resize = () => {
+      syncRect();
       const size = Math.max(canvas.clientWidth, 1);
-      const ratio = window.devicePixelRatio || 1;
+      const ratio = canvasRatio();
       canvas.width = Math.round(size * ratio);
       canvas.height = Math.round(size * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -128,26 +136,62 @@ export function Hypercube3D({ className }: Hypercube3DProps) {
         context.stroke();
       }
 
-      if (!reduced) frame = requestAnimationFrame(draw);
+      if (!reduced && !document.hidden) {
+        frame = requestAnimationFrame(draw);
+      }
+    };
+
+    const stopLoop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
+    const paint = () => {
+      stopLoop();
+      draw(performance.now());
     };
 
     const onPointer = (event: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
       pointer.current = {
         x: ((event.clientX - rect.left) / rect.width - 0.5) * 0.55,
         y: ((event.clientY - rect.top) / rect.height - 0.5) * 0.35,
       };
+      if (reduced) draw(performance.now());
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        stopLoop();
+        return;
+      }
+      paint();
+    };
+
+    const onMotionChange = () => {
+      reduced = motion.matches;
+      paint();
+    };
+
+    const onResize = () => {
+      resize();
+      paint();
     };
 
     resize();
-    draw(performance.now());
-    window.addEventListener("resize", resize);
+    paint();
+    window.addEventListener("resize", onResize);
+    window.addEventListener("scroll", syncRect, { passive: true });
     canvas.addEventListener("pointermove", onPointer);
+    document.addEventListener("visibilitychange", onVisibility);
+    motion.addEventListener("change", onMotionChange);
 
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
+      stopLoop();
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", syncRect);
       canvas.removeEventListener("pointermove", onPointer);
+      document.removeEventListener("visibilitychange", onVisibility);
+      motion.removeEventListener("change", onMotionChange);
     };
   }, []);
 

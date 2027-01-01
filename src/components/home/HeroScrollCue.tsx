@@ -15,7 +15,7 @@ const FLOW_CYCLE_S = 3.2;
 const FLOW_STEP_S = FLOW_CYCLE_S * 0.13;
 
 const DESKTOP_SLOTS = [0.14, 0.28, 0.42, 0.56, 0.7] as const;
-const TOUCH_CHEV_SLOTS = [0.52, 0.66, 0.8] as const;
+const TOUCH_CHEV_SLOTS = [0.38, 0.52, 0.66] as const;
 
 function useScrollHintMode() {
   const [mode, setMode] = useState<HintMode>("pointer");
@@ -118,8 +118,8 @@ export function HeroScrollCue({ className, animated = true }: HeroScrollCueProps
       <ScrollRailSvg
         animated={animated}
         slots={isTouch ? TOUCH_CHEV_SLOTS : DESKTOP_SLOTS}
-        direction={isTouch ? "up" : "down"}
-        leadSwipe={isTouch}
+        direction="down"
+        leadSwipe={false}
       />
     </button>
   );

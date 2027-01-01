@@ -1,6 +1,6 @@
 .page {
   min-height: 100vh;
-  background: var(--paper);
+  background-color: transparent;
   color: var(--ink);
   padding: 48px var(--page-margin) 80px;
 }

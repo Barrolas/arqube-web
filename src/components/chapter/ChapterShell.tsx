@@ -1,12 +1,10 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect } from "react";
 import { Mark } from "@/components/brand/Mark";
 import { StageBackdrop } from "@/components/grid/StageBackdrop";
-import { BezierToy } from "@/components/toys/BezierToy";
-import { PhraseToy } from "@/components/toys/PhraseToy";
-import { TypeToy } from "@/components/toys/TypeToy";
 import { site, type Chapter } from "@/content/site";
 import {
   HOME_INTRO_HREF,
@@ -16,17 +14,29 @@ import {
 } from "@/lib/homeView";
 import styles from "./ChapterShell.module.css";
 
+const PhraseToy = dynamic(() =>
+  import("@/components/toys/PhraseToy").then((mod) => mod.PhraseToy),
+);
+const TypeToy = dynamic(() =>
+  import("@/components/toys/TypeToy").then((mod) => mod.TypeToy),
+);
+const BezierToy = dynamic(() =>
+  import("@/components/toys/BezierToy").then((mod) => mod.BezierToy),
+);
+
 export function ChapterShell({ chapter }: { chapter: Chapter }) {
   /** Scroll de la home (320vh) no aplica aquí: cada capítulo arranca arriba. */
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [chapter.slug]);
 
+  const light = chapter.tone !== "dark";
+
   return (
     <div
       className={`${styles.page} ${
         chapter.tone === "dark" ? styles.dark : styles.light
-      }`}
+      } ${light ? "paperSurface" : ""}`}
     >
       <StageBackdrop />
 
@@ -34,7 +44,7 @@ export function ChapterShell({ chapter }: { chapter: Chapter }) {
         <nav className={styles.chrome} aria-label="Navegación del estudio">
           <Link
             href={HOME_MENU_HREF}
-            className={styles.navButton}
+            className={`${styles.navButton} paperSurface`}
             aria-label="Volver al menú"
             onClick={() => rememberMenuReturn()}
           >
@@ -42,7 +52,7 @@ export function ChapterShell({ chapter }: { chapter: Chapter }) {
           </Link>
           <Link
             href={HOME_INTRO_HREF}
-            className={styles.homeLink}
+            className={`${styles.homeLink} paperSurface`}
             onClick={() => clearMenuReturn()}
           >
             Inicio
@@ -56,9 +66,21 @@ export function ChapterShell({ chapter }: { chapter: Chapter }) {
           <h1>{chapter.title}</h1>
           <p className={styles.summary}>{chapter.summary}</p>
 
-          {chapter.slug === "creatividad" ? <PhraseToy /> : null}
-          {chapter.slug === "diseno" ? <TypeToy /> : null}
-          {chapter.slug === "motion" ? <BezierToy /> : null}
+          {chapter.slug === "creatividad" ? (
+            <div className={styles.toySlot}>
+              <PhraseToy />
+            </div>
+          ) : null}
+          {chapter.slug === "marca" ? (
+            <div className={styles.toySlot}>
+              <TypeToy />
+            </div>
+          ) : null}
+          {chapter.slug === "sitios" ? (
+            <div className={styles.toySlot}>
+              <BezierToy />
+            </div>
+          ) : null}
 
           <div className={styles.sections}>
             {chapter.sections.map((section) => (

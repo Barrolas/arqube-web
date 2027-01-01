@@ -11,5 +11,5 @@ Característica: Experiencia en mobile
   Escenario: El menú apila las columnas laterales arriba y abajo
     Dado que uso una pantalla de 390 por 844
     Y que abro la home en el menú
-    Entonces las baldosas "Estudio" y "Digital" quedan arriba
-    Y las baldosas "Diseño" y "Contacto" quedan abajo
+    Entonces las baldosas "Estudio" y "Marca" quedan arriba
+    Y las baldosas "Sitios" y "Contacto" quedan abajo

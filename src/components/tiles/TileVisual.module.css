@@ -11,6 +11,10 @@
   stroke: none;
 }
 
+.visual rect {
+  fill: none;
+}
+
 .quote,
 .aa,
 .mail {

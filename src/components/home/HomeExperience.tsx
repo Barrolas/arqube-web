@@ -1,13 +1,18 @@
 "use client";
 
-import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Hypercube3D } from "@/components/brand/Hypercube3D";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Mark } from "@/components/brand/Mark";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { StageBackdrop } from "@/components/grid/StageBackdrop";
-import { TileVisual } from "@/components/tiles/TileVisual";
 import { chapters } from "@/content/site";
 import { HeroContactTab } from "./HeroContactTab";
 import { clamp, introScroll, lerp } from "@/lib/easing";
@@ -21,6 +26,7 @@ import {
   type HomeView,
 } from "@/lib/homeView";
 import { HeroScrollCue } from "./HeroScrollCue";
+import { MenuTile } from "./MenuTile";
 import { useMenuDock } from "./useMenuDock";
 import bento from "./menuBento.module.css";
 import styles from "./HomeExperience.module.css";
@@ -46,6 +52,15 @@ const MOBILE_VECTORS: Array<[number, number]> = [
   [-0.9, 1.2],
   [0.9, 1.2],
 ];
+
+const Hypercube3D = dynamic(
+  () =>
+    import("@/components/brand/Hypercube3D").then((mod) => mod.Hypercube3D),
+  {
+    ssr: false,
+    loading: () => <div className={styles.heroCube} aria-hidden="true" />,
+  },
+);
 
 type HomeExperienceProps = {
   initialView?: HomeView;
@@ -125,6 +140,7 @@ export function HomeExperience({ initialView = "intro" }: HomeExperienceProps) {
   const inverted = rawProgress > 0.02 || reduced;
   const tilesVisible = rawProgress > 0.04 || reduced;
   const vectors = isMobile ? MOBILE_VECTORS : DESKTOP_VECTORS;
+  const moving = !reduced && !isDocked;
 
   const heroMotion = useMemo(
     () => clamp(eased / 0.92, 0, 1),
@@ -133,6 +149,8 @@ export function HomeExperience({ initialView = "intro" }: HomeExperienceProps) {
 
   const showIntroHero = heroOpacity > 0.02;
   const showMenuHub = hubOpacity > 0.02;
+  const heroHubLive = !reduced && showIntroHero && heroOpacity >= hubOpacity;
+  const menuHubLive = !reduced && showMenuHub && hubOpacity > heroOpacity;
 
   const backToIntro = () => {
     unlockMenu();
@@ -141,63 +159,56 @@ export function HomeExperience({ initialView = "intro" }: HomeExperienceProps) {
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
 
-  const openChapter = (slug: string, href: string) => {
-    if (!assembled || leavingRef.current) return;
-    const go = () => {
-      rememberMenuReturn();
-      unlockMenu();
-      window.history.replaceState(null, "", withBasePath(HOME_MENU_HREF));
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      router.push(href);
-    };
-    if (reduced || isMobile) {
-      go();
-      return;
-    }
-    leavingRef.current = true;
-    setLeaving(slug);
-    window.setTimeout(go, 600);
-  };
+  const openChapter = useCallback(
+    (slug: string, href: string) => {
+      if (!assembled || leavingRef.current) return;
+      const go = () => {
+        rememberMenuReturn();
+        unlockMenu();
+        window.history.replaceState(null, "", withBasePath(HOME_MENU_HREF));
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+        router.push(href);
+      };
+      if (reduced || isMobile) {
+        go();
+        return;
+      }
+      leavingRef.current = true;
+      setLeaving(slug);
+      window.setTimeout(go, 600);
+    },
+    [assembled, isMobile, reduced, router, unlockMenu],
+  );
 
   const renderMenuTile = (index: number, slotClass: string) => {
     const chapter = chapters[index];
     const [vx, vy] = vectors[index];
-    const scale = lerp(2, 1, eased);
-    const travel = (1 - eased) * viewport * 0.72;
-    const x = vx * travel;
-    const y = vy * travel;
-    const isLeaving = leaving === chapter.slug;
-
     return (
-      <Link
+      <MenuTile
         key={chapter.slug}
-        href={`/${chapter.slug}`}
-        className={`${styles.tile} ${bento.tile} ${slotClass} ${
-          assembled ? styles.live : ""
-        } ${isLeaving ? styles.enlarge : ""}`}
-        style={{
-          background: chapter.accent,
-          color: chapter.onAccent,
-          opacity: tilesVisible ? 1 : 0,
-          transform: isLeaving
-            ? undefined
-            : `translate(${x}px, ${y}px) scale(${scale})`,
-        }}
-        onClick={(event) => {
-          event.preventDefault();
-          openChapter(chapter.slug, `/${chapter.slug}`);
-        }}
-      >
-        <span className={styles.tileIndex}>{chapter.index}</span>
-        <TileVisual id={chapter.slug} />
-        <span className={styles.tileTitle}>{chapter.navLabel}</span>
-      </Link>
+        chapter={chapter}
+        slotClass={slotClass}
+        vx={vx}
+        vy={vy}
+        eased={eased}
+        viewport={viewport}
+        tilesVisible={tilesVisible}
+        assembled={assembled}
+        leaving={leaving === chapter.slug}
+        onOpen={openChapter}
+      />
     );
   };
 
   return (
-    <div className={`${styles.track} ${reduced ? styles.reduced : ""}`}>
-      <div className={`${styles.stage} ${ready ? styles.ready : ""}`}>
+    <div
+      className={`${styles.track} paperSurface ${reduced ? styles.reduced : ""} ${
+        moving ? styles.moving : ""
+      }`}
+    >
+      <div
+        className={`${styles.stage} paperSurface ${ready ? styles.ready : ""}`}
+      >
         <StageBackdrop dimmed={crossfade > 0.2 || reduced} />
 
         <div className={styles.stageForeground}>
@@ -226,7 +237,11 @@ export function HomeExperience({ initialView = "intro" }: HomeExperienceProps) {
                       pointerEvents: hubOpacity > 0.35 ? "auto" : "none",
                     }}
                   >
-                    <Mark className={bento.hubMark} hub={!reduced} />
+                    <Mark
+                      className={bento.hubMark}
+                      hub={!reduced}
+                      paused={!menuHubLive}
+                    />
                   </button>
                 ) : null}
               </div>
@@ -266,7 +281,11 @@ export function HomeExperience({ initialView = "intro" }: HomeExperienceProps) {
             >
               <header className={styles.heroHeader}>
                 <Wordmark as="h1" className={styles.heroKicker} />
-                <Mark className={styles.heroLogoMark} hub={!reduced} />
+                <Mark
+                  className={styles.heroLogoMark}
+                  hub={!reduced}
+                  paused={!heroHubLive}
+                />
               </header>
 
               <div
@@ -279,8 +298,8 @@ export function HomeExperience({ initialView = "intro" }: HomeExperienceProps) {
               </div>
 
               <p className={styles.heroLead}>
-                Soluciones creativas, digitales y de software para marcas que
-                quieren construir en serio.
+                IA, software y diseño para pymes que quieren operar mejor, verse
+                claras y crecer con seguridad.
               </p>
             </div>
             <HeroContactTab className={styles.heroContactRail} />

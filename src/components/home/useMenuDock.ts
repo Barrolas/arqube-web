@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { clamp, introScroll } from "@/lib/easing";
 
 const WHEEL_RELEASE_PX = 200;
@@ -35,19 +35,24 @@ export function useMenuDock({ enabled, startDocked }: UseMenuDockOptions) {
   const releaseAccumRef = useRef(0);
   const releaseTimerRef = useRef(0);
   const touchYRef = useRef(0);
+  const detachDockListenersRef = useRef<(() => void) | null>(null);
 
-  const unlockMenu = () => {
+  const unlockMenu = useCallback(() => {
     dockedRef.current = false;
     canDockRef.current = false;
     releaseAccumRef.current = 0;
     window.clearTimeout(releaseTimerRef.current);
     setDocked(false);
-  };
+    detachDockListenersRef.current?.();
+  }, []);
 
   useEffect(() => {
     if (!enabled) {
       return;
     }
+
+    let scrollRaf = 0;
+    let dockListening = false;
 
     const pinToMenu = () => {
       const max = maxScroll();
@@ -56,9 +61,13 @@ export function useMenuDock({ enabled, startDocked }: UseMenuDockOptions) {
         window.scrollTo({ top: max, left: 0, behavior: "auto" });
       }
       pinningRef.current = false;
+      const wasDocked = dockedRef.current;
       dockedRef.current = true;
-      setDocked(true);
+      if (!wasDocked) {
+        setDocked(true);
+      }
       setProgress(1);
+      attachDockListeners();
     };
 
     const releaseBy = (distance: number) => {
@@ -121,7 +130,13 @@ export function useMenuDock({ enabled, startDocked }: UseMenuDockOptions) {
     };
 
     const onScroll = () => {
-      syncProgress();
+      if (scrollRaf) {
+        return;
+      }
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = 0;
+        syncProgress();
+      });
     };
 
     const onWheel = (event: WheelEvent) => {
@@ -191,6 +206,28 @@ export function useMenuDock({ enabled, startDocked }: UseMenuDockOptions) {
       bumpRelease(KEY_RELEASE_PX, WHEEL_RELEASE_PX);
     };
 
+    const attachDockListeners = () => {
+      if (dockListening) {
+        return;
+      }
+      dockListening = true;
+      window.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: false });
+    };
+
+    const detachDockListeners = () => {
+      if (!dockListening) {
+        return;
+      }
+      dockListening = false;
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+    };
+
+    detachDockListenersRef.current = detachDockListeners;
+
     if (startDocked) {
       releaseAccumRef.current = 0;
       pinToMenu();
@@ -204,9 +241,6 @@ export function useMenuDock({ enabled, startDocked }: UseMenuDockOptions) {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
     window.addEventListener("keydown", onKeyDown);
     const retry = window.setTimeout(() => {
       if (dockedRef.current) {
@@ -217,15 +251,17 @@ export function useMenuDock({ enabled, startDocked }: UseMenuDockOptions) {
     return () => {
       window.clearTimeout(retry);
       window.clearTimeout(releaseTimerRef.current);
+      if (scrollRaf) {
+        window.cancelAnimationFrame(scrollRaf);
+      }
       html.style.overscrollBehavior = previousOverscroll;
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("keydown", onKeyDown);
+      detachDockListeners();
+      detachDockListenersRef.current = null;
     };
-  }, [enabled, startDocked]);
+  }, [enabled, startDocked, unlockMenu]);
 
   return { progress, docked, unlockMenu };
 }

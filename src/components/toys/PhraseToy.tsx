@@ -5,8 +5,8 @@ import styles from "./toys.module.css";
 
 const PHRASES = [
   "Diseñamos lo que después se puede construir.",
-  "Una marca clara se reconoce incluso en movimiento.",
-  "El software también necesita dirección creativa.",
+  "Una pyme clara se reconoce incluso en movimiento.",
+  "La IA también necesita dirección creativa.",
   "Menos ruido, más sistema.",
 ];
 

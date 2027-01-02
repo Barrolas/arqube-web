@@ -1,6 +1,6 @@
 # Mapa de contenidos del sitio
 
-> **Estado:** definido para implementar. El copy de este documento es **dummy**.
+> **Estado:** implementado en el sitio. El copy visible ya está escrito de cara a los clientes.
 > **Tarea de backlog:** `WEB-CONTENIDO-01` en `arqube-master/registry/backlog.yaml`.
 > **Repo de ejecución:** `arqube-web`.
 >
@@ -36,7 +36,7 @@ El menú tiene 8 cuadros: 7 de contenido y 1 de contacto.
 | 01 | `estudio` | Estudio | Estudio | Quiénes somos y qué hacemos |
 | 02 | `ia` | IA | IA | Chatbots, generación, datos propios, seguridad, RAG, asistentes, GEO |
 | 03 | `automatizacion` | Automatización | Automatización | Procesos, inventario, integraciones |
-| 04 | `sitios` | Sitios | Sitios | Web, e-commerce, demos futuras |
+| 04 | `sitios` | Sitios | Sitios | Web, e-commerce y soluciones navegables |
 | 05 | `marca` | Marca | Marca | Identidad, voz y sistema visual |
 | 06 | `software` | Software | Software | Apps, paneles, sistemas a medida |
 | 07 | `creatividad` | Creatividad | Soluciones creativas | Diseño, piezas y soluciones creativas |
@@ -75,7 +75,7 @@ Cada capítulo
 Ruta inexistente → 404 → menú o inicio
 ```
 
-## Árbol de contenidos dummy
+## Árbol de contenidos
 
 ```
 Sitio Arqube
@@ -136,7 +136,7 @@ Sitio Arqube
 └── 404
 ```
 
-## Copy dummy por módulo
+## Copy por módulo
 
 **Intro**  
 Frase de trabajo: “IA, software y diseño para pymes que quieren operar mejor, verse claras y crecer con seguridad.”
@@ -151,7 +151,7 @@ Chatbots y asistentes. Datalakes, capa medallion, capas semánticas y RAG para c
 Procesos repetitivos, inventario, formularios, datos e integraciones. Pagos en línea: integración con Transbank/Webpay y Mercado Pago en el sitio o e-commerce, configurada de forma segura y probada antes de salir a producción.
 
 **04 Sitios**  
-Sitios y e-commerce: catálogo, fichas y compra con pagos en línea integrados. Soluciones navegables: Andén (tienda) y NexoAqua (operación de piscinas).
+Sitios y e-commerce: catálogo, fichas y compra con pagos en línea integrados. En **Soluciones** hay fichas de Andén (tienda) y NexoAqua (operación de piscinas), con vista previa incrustada y botón para abrir cada demo.
 
 **05 Marca**  
 Identidad, voz y sistema visual.
@@ -165,20 +165,27 @@ Soluciones creativas y diseño: piezas, campañas e interfaces. Sustituye a la a
 **08 Contacto**  
 Un mensaje con contexto, plazo y lo que ya existe. El correo del sitio (`hola@arqube.com`) y el de master (`arqube.dev@gmail.com`) siguen por unificar (`WEB-CORREO-01`).
 
-## Qué no entra en esta tarea
+## Qué queda fuera de este mapa
 
 - No rehacer la gráfica ni el menú bento.
-- No definir todavía la disposición interna de cada capítulo (`WEB-MODULOS-01`).
-- No construir las demos de e-commerce ni otras piezas (`WEB-DEMOS-01`, `DEMO-ECOM-01`, `DEMO-TERCERA-01`). Las demos de IA son simulaciones visuales, no un chatbot ni un generador operable.
+- Las demos de IA del capítulo son simulaciones visuales, no un chatbot ni un generador operable.
+- La demo de sitio con chatbot (`DEMO-CHATBOT-01`) sigue por construir.
 - No inventar casos reales ni datos de clientes.
 
-## Cómo implementar `WEB-CONTENIDO-01`
+## Soluciones en Sitios
+
+Las fichas viven en el capítulo Sitios, sección `#soluciones`. No hay una página aparte de demos.
+
+- Andén: [https://barrolas.github.io/arqube-demo-ecommerce/](https://barrolas.github.io/arqube-demo-ecommerce/)
+- NexoAqua: [https://barrolas.github.io/arqube-demo-piscinas/](https://barrolas.github.io/arqube-demo-piscinas/)
+
+Cada ficha muestra la demo en un iframe y un botón **Abrir demo** para recorrerla.
+
+## Cómo trabajar el contenido
 
 1. Trabajar en la rama `dev` de `arqube-web`.
-2. Reemplazar slugs, textos y baldosas en `src/content/site.ts`.
+2. Editar slugs, textos y baldosas en `src/content/site.ts`.
 3. Ajustar visuales de baldosa, juguetes de capítulo y pruebas E2E que nombren las rutas actuales.
 4. Mantener 8 capítulos y la navegación intro → menú → capítulo.
 5. Escribir el copy de cara a los clientes, según la regla de copy para clientes de arriba.
-6. Pasar lint, typecheck y E2E antes del pull request a `main`.
-
-Cuando el contenido esté en el sitio, actualizar `WEB-CONTENIDO-01` en el backlog de `arqube-master`.
+6. Pasar lint, typecheck y E2E antes de integrar a `main`.

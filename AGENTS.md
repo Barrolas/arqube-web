@@ -15,3 +15,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Contexto para agentes · arqube-web
+
+Sitio del estudio Arqube. Lee [docs/mapa-contenidos.md](docs/mapa-contenidos.md) antes de cambiar copy, capítulos o navegación.
+
+- Trabaja en la rama `dev`. `main` publica GitHub Pages.
+- El contenido visible vive en `src/content/site.ts` y se escribe de cara a los clientes.
+- En Sitios, `#soluciones` muestra las fichas de Andén y NexoAqua. No reabrir una página `/demos`.
+- Casa de la empresa: `E:/CODE/PERSONAL/arqube-master`.
+- Demo Andén: `E:/CODE/PERSONAL/arqube-demo-ecommerce`.
+- Demo NexoAqua: `E:/CODE/PERSONAL/arqube-demo-piscinas`.
+- Commits: `[ TIPO ]: Descripción del commit`, en español.

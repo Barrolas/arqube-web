@@ -6,6 +6,16 @@ El mapa de contenidos y las 8 casillas están en [docs/mapa-contenidos.md](docs/
 
 La experiencia toma como referencia el sistema visual de un brand site interactivo —grilla, baldosas, scroll y microinteracciones— con identidad, color y contenido propios.
 
+En Sitios, la sección **Soluciones** muestra Andén y NexoAqua con una vista previa de cada demo.
+
+| Pieza | Repo | Preview |
+|---|---|---|
+| Sitio | este repo | [barrolas.github.io/arqube-web](https://barrolas.github.io/arqube-web/) |
+| Andén | [arqube-demo-ecommerce](https://github.com/Barrolas/arqube-demo-ecommerce) | [barrolas.github.io/arqube-demo-ecommerce](https://barrolas.github.io/arqube-demo-ecommerce/) |
+| NexoAqua | [arqube-demo-piscinas](https://github.com/Barrolas/arqube-demo-piscinas) | [barrolas.github.io/arqube-demo-piscinas](https://barrolas.github.io/arqube-demo-piscinas/) |
+
+La casa de la empresa, con contexto y backlog, está en [arqube-master](https://github.com/Barrolas/arqube-master).
+
 ## Stack
 
 - Next.js App Router

@@ -1,0 +1,215 @@
+.sim {
+  display: grid;
+  gap: 12px;
+  margin: 36px 0 0;
+  max-width: 640px;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+.window {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.chrome {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+.field em {
+  display: block;
+  height: 44px;
+  overflow: hidden;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  background: color-mix(in srgb, var(--white) 55%, transparent);
+  font-style: normal;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.focus em {
+  border-color: color-mix(in srgb, #0b4a48 55%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #3dcfc4 70%, transparent);
+}
+
+.prompt em,
+.generated em {
+  height: 88px;
+}
+
+.generated em {
+  background: color-mix(in srgb, #3dcfc4 18%, var(--white));
+}
+
+.area em {
+  height: 132px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 10px 14px;
+  min-height: 80px;
+}
+
+.magic {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, #0b4a48 35%, transparent);
+  background: #3dcfc4;
+  color: #0b4a48;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.magic svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.hot {
+  box-shadow: 0 0 0 3px color-mix(in srgb, #3dcfc4 35%, transparent);
+}
+
+.down {
+  transform: translateY(1px) scale(0.98);
+}
+
+.busyBtn {
+  opacity: 0.78;
+}
+
+.status {
+  margin: 0;
+  min-height: 2.4em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+.busy {
+  color: var(--ink);
+}
+
+.ready {
+  color: color-mix(in srgb, #0b4a48 80%, var(--ink));
+}
+
+.caret {
+  display: inline-block;
+  width: 1px;
+  height: 0.95em;
+  margin-left: 2px;
+  background: currentColor;
+  vertical-align: -0.12em;
+  animation: caret 0.9s steps(1) infinite;
+}
+
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--ink) 28%, transparent));
+}
+
+.cursor svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: var(--ink);
+  stroke: var(--white);
+  stroke-width: 1.2;
+  transform-origin: 4px 3px;
+}
+
+.click svg {
+  transform: scale(0.86);
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    align-items: stretch;
+  }
+
+  .magic {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .cursor {
+    animation: none;
+    transition: none;
+  }
+}

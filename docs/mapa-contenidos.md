@@ -3,6 +3,8 @@
 > **Estado:** definido para implementar. El copy de este documento es **dummy**.
 > **Tarea de backlog:** `WEB-CONTENIDO-01` en `arqube-master/registry/backlog.yaml`.
 > **Repo de ejecución:** `arqube-web`.
+>
+> **Copy para clientes:** todo texto visible del sitio es de cara a los clientes. Escríbelo en positivo y en tono cercano (tú), sin notas internas, decisiones pendientes ni reservas como "por investigar", "por definir", "no prometemos", "cuando esté validado" o "dummy", y sin referencias al menú, las casillas, el backlog o las tareas. La seguridad se presenta siempre en positivo: integrada desde el inicio.
 
 Este documento deja la premisa, las 8 casillas y el árbol de la página para adaptar el contenido sin rehacer la gráfica.
 
@@ -17,7 +19,7 @@ El discurso híbrido junta:
 - acompañamiento a pymes,
 - seguridad como **sello de cada solución**.
 
-Arqube **no** se presenta como empresa de ciberseguridad. La seguridad se implementa en cada entrega: revisión, datos cuidados, sin prometer seguridad total.
+La seguridad se implementa en cada entrega: revisión, datos cuidados, accesos definidos y trabajo dentro del perímetro de la solución. Ese es el alcance de nuestra seguridad.
 
 La gráfica actual del sitio se mantiene: grilla, menú bento, cubo, color, motion e interacción. Cambia el contenido, no el sistema visual.
 
@@ -32,7 +34,7 @@ El menú tiene 8 cuadros: 7 de contenido y 1 de contacto.
 | # | Slug propuesto | Baldosa | Capítulo | Rol |
 |---|---|---|---|---|
 | 01 | `estudio` | Estudio | Estudio | Quiénes somos y qué hacemos |
-| 02 | `ia` | IA | IA | Chatbots, asistentes, GEO |
+| 02 | `ia` | IA | IA | Chatbots, generación, datos propios, seguridad, RAG, asistentes, GEO |
 | 03 | `automatizacion` | Automatización | Automatización | Procesos, inventario, integraciones |
 | 04 | `sitios` | Sitios | Sitios | Web, e-commerce, demos futuras |
 | 05 | `marca` | Marca | Marca | Identidad, voz y sistema visual |
@@ -90,10 +92,18 @@ Sitio Arqube
 │   ├── Cómo trabajamos
 │   └── Pilares
 ├── 02 IA
+│   ├── Diagrama datalake, medallion, RAG y uso
 │   ├── Chatbots
+│   │   └── Demo simulada de WhatsApp para clientes
+│   ├── Generación
+│   │   └── Demo simulada de generación con cursor y botón IA
+│   ├── Datos propios
+│   │   └── Demo simulada de chat con datos propios
+│   ├── Seguridad
+│   │   └── Animación del perímetro cloud
+│   ├── RAG
 │   ├── Asistentes
-│   ├── GEO
-│   └── Demo futura
+│   └── GEO
 ├── 03 Automatización
 │   ├── Procesos
 │   ├── Inventario
@@ -103,7 +113,9 @@ Sitio Arqube
 │   ├── Sitio corporativo
 │   ├── E-commerce
 │   ├── Experiencia
-│   └── Demo futura
+│   └── Demos · NexoAqua
+├── Demos
+│   └── NexoAqua
 ├── 05 Marca
 │   ├── Identidad
 │   ├── Voz
@@ -132,16 +144,16 @@ Sitio Arqube
 Frase de trabajo: “IA, software y diseño para pymes que quieren operar mejor, verse claras y crecer con seguridad.”
 
 **01 Estudio**  
-Quiénes somos, público pyme, qué hacemos, método (diagnóstico, implementación, mantención) y pilares: inteligencia, ingeniería, confianza y creatividad. Mencionar la seguridad como sello, no como servicio.
+Quiénes somos, público pyme, qué hacemos, método (diagnóstico, implementación, mantención) y pilares: inteligencia, ingeniería, confianza y creatividad. Mencionar la seguridad como sello: diseñamos cada solución con la seguridad desde el inicio, cuidando los datos, el alcance de cada acceso y el traspaso.
 
 **02 IA**  
-Chatbots y asistentes. GEO como línea posible, todavía por evaluar. Aquí irá después la demo con chatbot.
+Chatbots y asistentes. Datalakes, capa medallion, capas semánticas y RAG para conversar con datos propios y reducir alucinaciones. Las soluciones corren en entornos cloud perimetrizados, con la información dentro del perímetro de la nube. Generación de contenido en fichas y formularios: prompt, botón de IA, títulos y descripciones para revisar. Demos simuladas: WhatsApp de atención a clientes, generación con cursor ficticio, chat interno con datos propios y una animación del perímetro cloud. Sin interacción real. GEO: ordenar el contenido para que las respuestas de IA puedan reconocer y citar la marca.
 
 **03 Automatización**  
-Procesos repetitivos, inventario, formularios, datos e integraciones. Pagos con Transbank/Webpay y Mercado Pago: por investigar.
+Procesos repetitivos, inventario, formularios, datos e integraciones. Pagos en línea: integración con Transbank/Webpay y Mercado Pago en el sitio o e-commerce, configurada de forma segura y probada antes de salir a producción.
 
 **04 Sitios**  
-Sitios y e-commerce. Aquí irá después la demo de e-commerce.
+Sitios y e-commerce: catálogo, fichas y compra con pagos en línea integrados.
 
 **05 Marca**  
 Identidad, voz y sistema visual.
@@ -159,7 +171,7 @@ Un mensaje con contexto, plazo y lo que ya existe. El correo del sitio (`hola@ar
 
 - No rehacer la gráfica ni el menú bento.
 - No definir todavía la disposición interna de cada capítulo (`WEB-MODULOS-01`).
-- No construir las demos (`WEB-DEMOS-01`, `DEMO-ECOM-01`, `DEMO-CHATBOT-01`, `DEMO-TERCERA-01`).
+- No construir las demos de e-commerce ni otras piezas (`WEB-DEMOS-01`, `DEMO-ECOM-01`, `DEMO-TERCERA-01`). Las demos de IA son simulaciones visuales, no un chatbot ni un generador operable.
 - No inventar casos reales ni datos de clientes.
 
 ## Cómo implementar `WEB-CONTENIDO-01`
@@ -168,7 +180,7 @@ Un mensaje con contexto, plazo y lo que ya existe. El correo del sitio (`hola@ar
 2. Reemplazar slugs, textos y baldosas en `src/content/site.ts`.
 3. Ajustar visuales de baldosa, juguetes de capítulo y pruebas E2E que nombren las rutas actuales.
 4. Mantener 8 capítulos y la navegación intro → menú → capítulo.
-5. Dejar el copy dummy, listo para reemplazar cuando existan contenidos reales.
+5. Escribir el copy de cara a los clientes, según la regla de copy para clientes de arriba.
 6. Pasar lint, typecheck y E2E antes del pull request a `main`.
 
 Cuando el contenido esté en el sitio, actualizar `WEB-CONTENIDO-01` en el backlog de `arqube-master`.

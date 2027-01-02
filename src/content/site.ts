@@ -10,6 +10,12 @@ export type TileId =
 
 export type ChapterDemo = "whatsapp" | "form" | "chat" | "perimeter";
 
+export type ChapterLink = {
+  href: string;
+  label: string;
+  external?: boolean;
+};
+
 export type ChapterSection = {
   kicker: string;
   title: string;
@@ -18,6 +24,14 @@ export type ChapterSection = {
   id?: string;
   /** Demo que se muestra bajo la sección. */
   demo?: ChapterDemo;
+  links?: ChapterLink[];
+};
+
+export type PortfolioDemo = {
+  name: string;
+  kicker: string;
+  summary: string;
+  href: string;
 };
 
 export type ChapterIndexItem = {
@@ -58,6 +72,18 @@ export const site = {
   email: "hola@arqube.com",
   location: "Chile",
 };
+
+export const nexoAquaDemoUrl = "https://barrolas.github.io/arqube-demo-piscinas/";
+
+export const portfolioDemos: PortfolioDemo[] = [
+  {
+    name: "NexoAqua",
+    kicker: "Software de operación",
+    summary:
+      "Plataforma de mantención de piscinas para técnico, coordinación y cliente. Recorre visitas, rutas, bitácora e informe con datos ficticios.",
+    href: nexoAquaDemoUrl,
+  },
+];
 
 export const chapters: Chapter[] = [
   {
@@ -271,6 +297,23 @@ export const chapters: Chapter[] = [
         kicker: "Tu tienda",
         title: "Una tienda online lista para vender.",
         body: "Diseñamos tu e-commerce a la medida de tus productos y de tu marca, con un recorrido de compra claro desde el catálogo hasta el pago.",
+      },
+      {
+        id: "demos",
+        kicker: "Demos",
+        title: "Abre NexoAqua sin salir de Arqube.",
+        body: "Esta demo muestra una plataforma de operación para una pyme de mantención de piscinas. Se abre en una pestaña nueva, con datos ficticios, para que puedas recorrerla y volver al estudio.",
+        links: [
+          {
+            href: nexoAquaDemoUrl,
+            label: "Abrir NexoAqua",
+            external: true,
+          },
+          {
+            href: "/demos/",
+            label: "Ver sección de demos",
+          },
+        ],
       },
     ],
   },

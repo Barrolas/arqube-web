@@ -181,6 +181,26 @@ export function ChapterShell({ chapter }: { chapter: Chapter }) {
                     <SectionDemo demo={section.demo} />
                   </div>
                 ) : null}
+                {section.links?.length ? (
+                  <p className={styles.sectionLinks}>
+                    {section.links.map((link) =>
+                      link.external ? (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link key={link.href} href={link.href}>
+                          {link.label}
+                        </Link>
+                      ),
+                    )}
+                  </p>
+                ) : null}
               </section>
             ))}
           </div>

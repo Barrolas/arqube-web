@@ -138,6 +138,27 @@
   margin-top: 28px;
 }
 
+.sectionLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 22px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sectionLinks a {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+
+.sectionLinks a:hover,
+.sectionLinks a:focus-visible {
+  color: var(--cyan);
+}
+
 .form {
   display: grid;
   gap: 16px;

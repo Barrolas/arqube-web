@@ -74,13 +74,21 @@ export const site = {
 };
 
 export const nexoAquaDemoUrl = "https://barrolas.github.io/arqube-demo-piscinas/";
+export const andenDemoUrl = "https://barrolas.github.io/arqube-demo-ecommerce/";
 
 export const portfolioDemos: PortfolioDemo[] = [
   {
-    name: "NexoAqua",
-    kicker: "Software de operación",
+    name: "Andén",
+    kicker: "E-commerce",
     summary:
-      "Plataforma de mantención de piscinas para técnico, coordinación y cliente. Recorre visitas, rutas, bitácora e informe con datos ficticios.",
+      "Tienda para recorrer el catálogo, armar el pedido y completar la compra.",
+    href: andenDemoUrl,
+  },
+  {
+    name: "NexoAqua",
+    kicker: "Operación",
+    summary:
+      "Sistema para coordinar visitas, rutas, bitácora e informe de cada piscina.",
     href: nexoAquaDemoUrl,
   },
 ];
@@ -277,43 +285,66 @@ export const chapters: Chapter[] = [
     tone: "light",
     accent: "#f05a28",
     onAccent: "#4a1208",
+    productIndex: {
+      kicker: "En este capítulo",
+      items: [
+        {
+          target: "soluciones",
+          name: "Soluciones",
+          benefit: "Una tienda y un sistema de operación, listos para recorrer.",
+        },
+        {
+          target: "sitio-corporativo",
+          name: "Sitio corporativo",
+          benefit: "Una web que explica la oferta y deja un siguiente paso claro.",
+        },
+        {
+          target: "ecommerce",
+          name: "E-commerce",
+          benefit: "Catálogo, ficha y compra con pagos en línea.",
+        },
+        {
+          target: "experiencia",
+          name: "Experiencia",
+          benefit: "Scroll, hover y transiciones que orientan el recorrido.",
+        },
+        {
+          target: "tu-tienda",
+          name: "Tu tienda",
+          benefit: "Un e-commerce a la medida de tus productos y tu marca.",
+        },
+      ],
+    },
     sections: [
       {
+        id: "sitio-corporativo",
         kicker: "Sitio corporativo",
         title: "Una web que explica y orienta.",
         body: "Diseñamos sitios para pymes que necesitan presentar oferta, generar confianza y dejar un siguiente paso claro. El contenido y la navegación trabajan juntos.",
       },
       {
+        id: "ecommerce",
         kicker: "E-commerce",
         title: "Vender con un flujo entendible.",
         body: "Armamos el catálogo, las fichas de producto y el proceso de compra, con pagos en línea integrados, para que tus clientes compren de forma simple y segura.",
       },
       {
+        id: "experiencia",
         kicker: "Experiencia",
         title: "Cada interacción tiene un motivo.",
         body: "Usamos scroll, hover y transiciones para orientar. El movimiento explica la estructura; no compite con el mensaje.",
       },
       {
+        id: "tu-tienda",
         kicker: "Tu tienda",
         title: "Una tienda online lista para vender.",
         body: "Diseñamos tu e-commerce a la medida de tus productos y de tu marca, con un recorrido de compra claro desde el catálogo hasta el pago.",
       },
       {
-        id: "demos",
-        kicker: "Demos",
-        title: "Abre NexoAqua sin salir de Arqube.",
-        body: "Esta demo muestra una plataforma de operación para una pyme de mantención de piscinas. Se abre en una pestaña nueva, con datos ficticios, para que puedas recorrerla y volver al estudio.",
-        links: [
-          {
-            href: nexoAquaDemoUrl,
-            label: "Abrir NexoAqua",
-            external: true,
-          },
-          {
-            href: "/demos/",
-            label: "Ver sección de demos",
-          },
-        ],
+        id: "soluciones",
+        kicker: "Soluciones",
+        title: "Una tienda para vender. Un sistema para operar.",
+        body: "Cada ficha muestra el recorrido de la solución. Ábrela para revisarla e interactuar.",
       },
     ],
   },

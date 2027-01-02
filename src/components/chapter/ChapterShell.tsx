@@ -6,6 +6,7 @@ import { useEffect, type MouseEvent } from "react";
 import { Mark } from "@/components/brand/Mark";
 import { StageBackdrop } from "@/components/grid/StageBackdrop";
 import { RagDiagram } from "@/components/chapter/RagDiagram";
+import { DemoCards } from "@/components/demos/DemoCards";
 import { site, type Chapter, type ChapterDemo } from "@/content/site";
 import {
   HOME_INTRO_HREF,
@@ -179,6 +180,11 @@ export function ChapterShell({ chapter }: { chapter: Chapter }) {
                 {section.demo ? (
                   <div className={styles.toySlot}>
                     <SectionDemo demo={section.demo} />
+                  </div>
+                ) : null}
+                {section.id === "soluciones" ? (
+                  <div className={styles.demoSlot}>
+                    <DemoCards />
                   </div>
                 ) : null}
                 {section.links?.length ? (

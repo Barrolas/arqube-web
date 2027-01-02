@@ -113,9 +113,7 @@ Sitio Arqube
 │   ├── Sitio corporativo
 │   ├── E-commerce
 │   ├── Experiencia
-│   └── Demos · NexoAqua
-├── Demos
-│   └── NexoAqua
+│   └── Soluciones · Andén y NexoAqua
 ├── 05 Marca
 │   ├── Identidad
 │   ├── Voz
@@ -153,7 +151,7 @@ Chatbots y asistentes. Datalakes, capa medallion, capas semánticas y RAG para c
 Procesos repetitivos, inventario, formularios, datos e integraciones. Pagos en línea: integración con Transbank/Webpay y Mercado Pago en el sitio o e-commerce, configurada de forma segura y probada antes de salir a producción.
 
 **04 Sitios**  
-Sitios y e-commerce: catálogo, fichas y compra con pagos en línea integrados.
+Sitios y e-commerce: catálogo, fichas y compra con pagos en línea integrados. Soluciones navegables: Andén (tienda) y NexoAqua (operación de piscinas).
 
 **05 Marca**  
 Identidad, voz y sistema visual.
